@@ -59,6 +59,8 @@ const reelSizes = '(max-width: 900px) 128px, 280px';
 
 // The sunrise behind the title: wide on PCs, tall on phones.
 const dawnWide = await getImage({ src: day('home_dawn.jpg'), format: 'webp', widths: [960, 1440, 1920], quality: 70 });
+// Aditya, cut out of the studio photo (src/assets/day/me_cut.webp), standing in front of the sunrise.
+const figure = await getImage({ src: day('me_cut.webp'), format: 'webp', widths: [360, 560, 760], quality: 82 });
 const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp', widths: [480, 780], quality: 70 });
 ---
 
@@ -89,6 +91,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
         <img class="dawn" src={dawnWide.src} width="1920" height="1075" fetchpriority="high" decoding="async" alt="First light behind a line of Himalayan peaks, a sea of haze below. Filmed by Aditya above Bhairavkunda." />
       </picture>
       <span class="glow d-only" aria-hidden="true"></span>
+      <img class="figure" src={figure.src} srcset={figure.srcSet.attribute} sizes="(max-width: 900px) 280px, 25vw" width="1248" height="2216" decoding="async" alt="Aditya in profile, in a green jacket, looking up at the first light." />
 
       <p class="sp opening">{words.opening.map((line, index) => <span class={index === 2 ? 'd-only' : ''}>{line}</span>)}</p>
       <h1 class="title">{words.title.map((line) => <span>{line} </span>)}</h1>
@@ -302,7 +305,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
         <a href="/me">Me</a>
       </div>
       <p class="sp fade-out">FADE OUT.</p>
-      <Picture image={day('u/portrait-bw.jpg')} alt="" widths={[80]} sizes="22px" class="cameo d-only" />
+      <Picture image={day('u/face.jpg')} alt="" widths={[80]} sizes="22px" class="cameo d-only" />
     </section>
   </div>
 </Base>
@@ -435,6 +438,9 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .dawn { position: absolute; left: 0; top: calc(60 * var(--u)); width: 100%; height: calc(806 * var(--u)); object-fit: cover; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 15%, #000 79%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 15%, #000 79%, transparent 100%); }
     .glow { position: absolute; left: calc(230 * var(--u)); top: calc(516 * var(--u)); width: calc(330 * var(--u)); height: calc(230 * var(--u)); background: radial-gradient(closest-side, rgba(255, 206, 122, 0.6), rgba(255, 180, 90, 0.2) 55%, transparent); mix-blend-mode: screen; pointer-events: none; animation: breathe 6s ease-in-out infinite alternate; }
     @keyframes breathe { from { opacity: 0.35; scale: 0.92; } to { opacity: 1; scale: 1.06; } }
+    /* He stands between the words and the reel, and fades into the haze below. */
+    .figure { position: absolute; left: calc(634 * var(--u)); top: calc(434 * var(--u)); width: calc(352 * var(--u)); height: auto; max-width: none; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 38%, rgba(0, 0, 0, 0.5) 54%, transparent 64%); mask-image: linear-gradient(180deg, #000 38%, rgba(0, 0, 0, 0.5) 54%, transparent 64%); }
+    @media (max-width: 1239.98px) { .pill--hero { padding-left: 8px; } .pill--hero .pill__live { display: none; } .reel__label { letter-spacing: -0.02em; gap: 5px; } .reel__label button { white-space: nowrap; } }
     .opening { position: absolute; left: calc(40 * var(--u)); top: max(72px, calc(92 * var(--u))); font-size: max(11px, calc(15 * var(--u))); }
     @media (max-width: 1099.98px) { .opening span:nth-child(3) { display: none; } }
     .opening span + span { margin-top: 1.55em; }
@@ -502,6 +508,9 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .day > .s1 { min-height: clamp(640px, 100svh, 900px); padding: 118px 22px 96px; gap: 0; background: #0b0e18; color: #f4efe6; overflow: hidden; }
     .dawn { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .s1 > *:not(picture) { position: relative; }
+    /* He stands at the right, cut by the bottom of the screen, looking across at the words. */
+    .s1 > .figure { position: absolute; right: 0; bottom: -90px; width: min(66vw, 300px, 34svh); height: auto; }
+    @media (max-height: 760px) { .s1 .mtc { display: none; } }
     .opening { font-size: 12px; line-height: 1.5; }
     .title { margin-top: 14px; font-size: clamp(40px, 12vw, 52px); line-height: 0.93; }
     .msun { position: absolute !important; left: 100px; top: 366px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(#fff3cf, #f2b13c 70%); box-shadow: 0 0 0 4px rgba(242, 177, 60, 0.18), 0 0 18px 6px rgba(242, 177, 60, 0.5); }
@@ -512,7 +521,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .reel { width: 128px; margin-top: auto; padding-top: 110px; }
     .reel__label { font-size: 12px; gap: 6px; padding-bottom: 7px; }
     .reel__label .recdot { width: 6px; height: 6px; }
-    .reel__label button { position: absolute; left: 146px; bottom: 26px; width: 150px; text-align: left; line-height: 1.7; color: #d8d4ca; min-height: 44px; }
+    .reel__label button { position: absolute; z-index: 2; left: 0; bottom: 0; width: 128px; padding: 0 8px; text-align: left; line-height: 1.35; color: #fff; min-height: 52px; background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.78) 45%); }
     .pill--hero { position: absolute !important; left: 14px; right: 14px; bottom: 26px; width: auto; justify-content: space-between; padding: 6px 6px 6px 14px; }
     .pill__live { font-size: 12px; letter-spacing: 0; }
 

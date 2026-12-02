@@ -78,7 +78,7 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
   <!-- ============ ME ============ -->
   <section class="hello">
     <div class="kmr" tabindex="0">
-      <Picture image={day('u/portrait-bw.jpg')} alt="Aditya, black and white, natural light." widths={[420, 560, 760, 1120]} sizes="(max-width: 900px) 100vw, 40vw" eager />
+      <Picture image={day('u/portrait.jpg')} alt="Aditya in profile, in a green jacket and glasses, looking up." widths={[420, 560, 760, 1120]} sizes="(max-width: 900px) 100vw, 40vw" eager />
       <span class="kleaf" aria-hidden="true"></span>
       <span class="kw" aria-hidden="true">komorebi</span>
     </div>
@@ -130,7 +130,7 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
 
   <!-- A door to the strange room -->
   <div class="door-row">
-    <Picture image={day('u/portrait-bw.jpg')} alt="" widths={[80]} sizes="22px" class="cameo d-only" />
+    <Picture image={day('u/face.jpg')} alt="" widths={[80]} sizes="22px" class="cameo d-only" />
     <a class="door" href="/museum"><span>The museum</span><i aria-hidden="true">→</i></a>
   </div>
 
@@ -239,7 +239,7 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
   /* ----- Me ----- */
   .hello { position: relative; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; padding: 104px 28px 110px; }
   .kmr { position: relative; overflow: hidden; flex: 0 1 560px; min-width: 280px; outline: none; }
-  .kmr :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .kmr :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 26%; }
   .kmr:hover .kleaf, .kmr:focus-visible .kleaf { background-image: url('../assets/day/branches_shadow.jpg'); }
   .kleaf { position: absolute; inset: -14%; background: center / cover; mix-blend-mode: multiply; opacity: 0; transition: opacity 1.8s ease; pointer-events: none; transform-origin: 30% 0; }
   .kmr:hover .kleaf, .kmr:focus-visible .kleaf { opacity: 0.6; animation: sway 7s ease-in-out infinite alternate; }
@@ -395,7 +395,7 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
   @media (max-width: 899.98px) {
     .hello { padding: 100px 0 40px; gap: 24px; }
     .kmr { flex: 1 1 100%; }
-    .kmr :global(img) { aspect-ratio: auto; height: 400px; }
+    .kmr :global(img) { aspect-ratio: auto; height: 460px; object-position: 50% 24%; }
     .hello__text { padding: 0 22px; gap: 14px; }
     .hello__row { gap: 8px; }
     .btn { font-size: 14px; padding: 0 18px; }
