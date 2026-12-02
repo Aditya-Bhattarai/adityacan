@@ -1,6 +1,6 @@
 // The edit bay on For creators: the timeline plays by itself, one clip after another.
 // A video clip plays to its end, a still holds for a few seconds, then the next clip starts.
-// Clicking a clip jumps to it and the timeline carries on from there.
+// Clicking a clip jumps to it and the timeline carries on from there. The round button pauses it.
 
 const bay = document.querySelector('[data-bay]');
 
@@ -12,6 +12,7 @@ if (bay) {
   const says = [...bay.querySelectorAll('[data-say].say')];
   const kicker = bay.querySelector('[data-bay-kicker]');
   const line = bay.querySelector('[data-bay-line]');
+  const toggle = bay.querySelector('[data-bay-toggle]');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saving = navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType ?? '');
   const phone = window.matchMedia('(max-width: 899.98px)').matches;
@@ -26,6 +27,12 @@ if (bay) {
   let timer = 0;
   let visible = false;
   let hovering = false;
+  let wanted = !calm; // plays by itself unless the visitor asked for less motion or pressed pause
+
+  function paint() {
+    toggle?.classList.toggle('is-paused', !wanted);
+    toggle?.setAttribute('aria-label', wanted ? 'Pause the clips' : 'Play the clips');
+  }
 
   function show(index, play = true) {
     at = (index + order.length) % order.length;
@@ -46,8 +53,11 @@ if (bay) {
       const upright = phone && button.dataset.phoneSrc;
       video.src = upright || button.dataset.src;
       video.classList.toggle('is-tall', Boolean(upright) || button.dataset.tall === '1');
-      video.play().then(() => video.classList.add('is-playing')).catch(() => { timer = setTimeout(next, 4000); });
-    } else if (!calm) {
+      video.play().then(() => video.classList.add('is-playing')).catch((error) => {
+        // AbortError only means another clip took over, so there is nothing to skip.
+        if (error.name !== 'AbortError') timer = setTimeout(next, 4000);
+      });
+    } else if (wanted) {
       timer = setTimeout(next, (HOLD[button.dataset.kind] ?? 4) * 1000);
     }
   }
@@ -55,20 +65,33 @@ if (bay) {
   function next() {
     // The thumbnails stay up while someone is pointing at them.
     if (hovering && order[at].dataset.kind === 'thumbs') { timer = setTimeout(next, 1500); return; }
-    if (visible && !calm) show(at + 1);
+    if (visible && wanted) show(at + 1);
   }
 
   video.addEventListener('ended', next);
   bay.querySelector('.viewer')?.addEventListener('pointerenter', () => { hovering = true; });
   bay.querySelector('.viewer')?.addEventListener('pointerleave', () => { hovering = false; });
-  buttons.forEach((button) => button.addEventListener('click', () => show(order.indexOf(button))));
+  buttons.forEach((button) => button.addEventListener('click', () => { wanted = true; paint(); show(order.indexOf(button)); }));
+  toggle?.addEventListener('click', () => {
+    wanted = !wanted;
+    paint();
+    if (!wanted) { clearTimeout(timer); video.pause(); }
+    // Carry on from the same frame when a clip was stopped half way.
+    else if (video.classList.contains('is-playing') && !video.ended) video.play().catch(() => show(at));
+    else show(at);
+  });
+  paint();
 
-  // Play only while the edit bay is on screen.
-  if ('IntersectionObserver' in window) {
+  // Play only while the edit bay is on screen, and only once the page itself has loaded.
+  const watch = () => {
     new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);
-      if (visible && !calm) show(at);
+      if (visible && wanted) show(at);
       else { clearTimeout(timer); video.pause(); }
     }, { threshold: 0.25 }).observe(bay.querySelector('.viewer'));
+  };
+  if ('IntersectionObserver' in window) {
+    if (document.readyState === 'complete') watch();
+    else window.addEventListener('load', () => setTimeout(watch, 300), { once: true });
   }
 }

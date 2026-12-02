@@ -285,7 +285,8 @@ const walk = 'M 554 394 L 623 365 L 567 342 L 637 318 L 595 290 L 650 266 L 609 
 <style>
   .trail { position: relative; }
   .trail a { color: inherit; }
-  .mono { margin: 0; font: 400 10px/1.5 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  @media (min-width: 900px) { figcaption a, .film__cap a, .moon__cap { display: inline-block; padding: 5px 0; margin: -5px 0; } }
+  .mono { margin: 0; font: 400 11px/1.5 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .mono a { text-decoration: none; border-bottom: 1px solid currentColor; }
   h1 { margin: 0; font-weight: 600; line-height: 0.86; letter-spacing: -0.05em; }
   .p { margin: 0; }
@@ -334,12 +335,12 @@ const walk = 'M 554 394 L 623 365 L 567 342 L 637 318 L 595 290 L 650 266 L 609 
   .roll__row { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; outline: none; }
   .roll__row::-webkit-scrollbar { display: none; }
   .roll .neg { flex: none; scroll-snap-align: start; }
-  .num { position: absolute; left: 6px; bottom: 4px; z-index: 2; font: 400 10px/1 var(--font-mono); letter-spacing: 0.22em; color: var(--gold); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); }
+  .num { position: absolute; left: 6px; bottom: 4px; z-index: 2; font: 400 11px/1 var(--font-mono); letter-spacing: 0.08em; color: var(--gold); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); }
   .roll__go { position: absolute; top: 50%; z-index: 4; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); font: 400 16px/1 var(--font-mono); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.8); transition: opacity 0.3s; }
   .roll__go--back { left: 44px; }
   .roll__go--on { right: 44px; }
   .roll:global(.at-start) .roll__go--back, .roll:global(.at-end) .roll__go--on { opacity: 0; pointer-events: none; }
-  .roll__hint { margin: 0; font: 400 10px/1.4 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .roll__hint { margin: 0; font: 400 11px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
 
   /* ================= PCs and laptops: the climb ================= */
   @media (min-width: 900px) {
@@ -354,8 +355,8 @@ const walk = 'M 554 394 L 623 365 L 567 342 L 637 318 L 595 290 L 650 266 L 609 
     @keyframes drive { to { offset-distance: 100%; } }
     .ruler { position: absolute; right: 8px; top: calc(552 * var(--u)); bottom: calc(100 * var(--u)); width: 14px; pointer-events: none; opacity: 0.5; background: repeating-linear-gradient(180deg, var(--ink) 0 1px, transparent 1px calc(24.3 * var(--u))); -webkit-mask-image: linear-gradient(90deg, transparent 50%, #000 50%); mask-image: linear-gradient(90deg, transparent 50%, #000 50%); }
     .alt { position: absolute; right: 52px; top: calc(var(--y) * var(--u)); display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-family: var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; pointer-events: none; color: var(--ink); }
-    .alt b { font-weight: 500; font-size: 10.5px; }
-    .alt i { font-style: normal; font-size: 9px; letter-spacing: 0.2em; color: var(--muted); }
+    .alt b { font-weight: 500; font-size: 11px; }
+    .alt i { font-style: normal; font-size: 11px; letter-spacing: 0.05em; color: var(--muted); }
     .alt--night { color: var(--night-ink); } .alt--night i { color: var(--night-muted); }
 
     h1 { font-size: calc(164 * var(--u)); }
@@ -397,7 +398,7 @@ const walk = 'M 554 394 L 623 365 L 567 342 L 637 318 L 595 290 L 650 266 L 609 
     .pv { position: absolute; bottom: 32px; left: 50%; width: 170px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; opacity: 0; transform: translate(-50%, 6px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
     .pv :global(img) { width: 96px; aspect-ratio: 9 / 16; object-fit: cover; border: 2px solid #fff; border-radius: 6px; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6); }
     .pv b { font-size: 12px; font-weight: 500; line-height: 1.3; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
-    .pv small { font: 400 9px/1 var(--font-mono); letter-spacing: 0.14em; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+    .pv small { font: 400 11px/1 var(--font-mono); letter-spacing: 0.05em; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
     .seg:hover .pv, .seg:focus-visible .pv { opacity: 1; transform: translate(-50%, 0); }
     .film__cap { display: block; padding-top: 10px; color: var(--ink); }
     .wc { background: #f4eede; padding: calc(18 * var(--u)) calc(18 * var(--u)) calc(54 * var(--u)); box-shadow: 0 24px 50px -26px rgba(0, 0, 0, 0.5); }
@@ -454,7 +455,7 @@ const walk = 'M 554 394 L 623 365 L 567 342 L 637 318 L 595 290 L 650 266 L 609 
     .trail { display: flex; flex-direction: column; }
     .trail > section { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 18px 22px; background: var(--paper); }
     .trail > section:not(.s-ktm) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
-    .mslug { display: flex; gap: 14px; margin: 18px 0 0; font: 400 10.5px/1.4 var(--font-script); text-transform: uppercase; opacity: 0.8; }
+    .mslug { display: flex; gap: 14px; margin: 18px 0 0; font: 400 12px/1.4 var(--font-script); text-transform: uppercase; opacity: 0.8; }
     .trail :global(.slugline) { color: var(--ink); }
     .s-ktm { padding-top: 120px !important; overflow: hidden; }
     h1 { font-size: 74px; }

@@ -130,7 +130,7 @@ const story = { id: 'r4', title: 'Fireflies', role: 'short story', link: { href:
   .readit:hover { background: var(--night-ink); color: var(--night) !important; }
   .mask--text p { margin: 0; max-width: 760px; text-align: center; font: italic 400 clamp(20px, 3.05cqw, 44px) / 1.2 var(--font-serif); color: var(--night-ink); }
   .sub { position: absolute; left: 0; right: 0; bottom: 5.2%; padding: 0 10px; text-align: center; font-size: clamp(13px, 1.46cqw, 21px); line-height: 1.35; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.6); }
-  .rec { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 6px; font: 400 10px/1 var(--font-mono); letter-spacing: 0.14em; color: #fff; }
+  .rec { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 6px; font: 400 11px/1 var(--font-mono); letter-spacing: 0.08em; color: #fff; }
   .rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--rec); }
   .sugi { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: sugi 9s ease-in 120s forwards; z-index: 4; }
   @keyframes sugi { to { opacity: 0.94; } }
@@ -140,8 +140,8 @@ const story = { id: 'r4', title: 'Fireflies', role: 'short story', link: { href:
   .pick .t { font-size: 22px; letter-spacing: -0.03em; font-weight: 500; }
   .pick .t.dv, .pick .t--serif { font-weight: 400; font-size: 26px; letter-spacing: 0; }
   .pick .t--serif { font-family: var(--font-serif); font-style: italic; }
-  .pick .v { font: 400 10px/1.5 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0; transition: opacity 0.4s; }
-  .pick .v a { color: var(--night-ink); text-underline-offset: 3px; }
+  .pick .v { font: 400 11px/1.5 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transition: opacity 0.4s; }
+  .pick .v a { display: inline-block; padding: 5px 0; margin: -5px 0; color: var(--night-ink); text-underline-offset: 3px; }
   #r1:checked ~ .pick label[for="r1"], #r2:checked ~ .pick label[for="r2"], #r3:checked ~ .pick label[for="r3"], #r4:checked ~ .pick label[for="r4"] { color: var(--night-ink); }
   #r1:checked ~ .pick label[for="r1"] .v, #r2:checked ~ .pick label[for="r2"] .v, #r3:checked ~ .pick label[for="r3"] .v, #r4:checked ~ .pick label[for="r4"] .v { opacity: 1; color: var(--night-muted); }
   .room input:focus-visible ~ .pick { outline: 1px dashed var(--night-muted); outline-offset: 6px; }

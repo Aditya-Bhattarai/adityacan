@@ -149,7 +149,8 @@ const quotes = [
 <style>
   .mus { position: relative; color: var(--night-ink); }
   .mus a { color: inherit; }
-  .mono { margin: 0; font: 400 10px/1.5 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--night-muted); }
+  @media (min-width: 900px) { figcaption a { display: inline-block; padding: 5px 0; margin: -5px 0; } }
+  .mono { margin: 0; font: 400 11px/1.5 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--night-muted); }
   h1 { margin: 0; font: italic 400 76px/0.98 var(--font-serif); letter-spacing: -0.015em; }
   .lead { margin: 0; font: 400 30px/1.15 var(--font-serif); }
 
@@ -159,9 +160,9 @@ const quotes = [
   .bar { position: absolute; left: 0; right: 0; background: #050505; transition: height 0.8s cubic-bezier(0.7, 0, 0.2, 1); z-index: 1; overflow: hidden; }
   .bar.t { top: 0; } .bar.b { bottom: 0; }
   .fr:hover .bar, .fr:focus .bar { height: 0; }
-  .n, .rt { position: absolute; bottom: 8px; font: 400 9px/1 var(--font-mono); letter-spacing: 0.2em; color: var(--night-muted); text-transform: uppercase; white-space: nowrap; }
+  .n, .rt { position: absolute; bottom: 8px; font: 400 11px/1 var(--font-mono); letter-spacing: 0.05em; color: var(--night-muted); text-transform: uppercase; white-space: nowrap; }
   .n { left: 11px; } .rt { right: 11px; }
-  .mf figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; font: 400 9.5px/1.4 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--night-muted); }
+  .mf figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; font: 400 11px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--night-muted); }
   .mf figcaption span { color: var(--night-ink); }
   .mf figcaption a { text-decoration: none; }
   .mf figcaption a:hover { color: var(--night-ink); }
@@ -178,18 +179,18 @@ const quotes = [
   .chair:hover .chair__back { color: var(--gold); }
   .chair p { margin: 18px 0 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
   .chair p i { font: 400 21px/1.15 var(--font-serif); }
-  .chair p span { font: 400 9.5px/1.4 var(--font-mono); letter-spacing: 0.18em; color: var(--night-muted); }
+  .chair p span { font: 400 11px/1.4 var(--font-mono); letter-spacing: 0.08em; color: var(--night-muted); }
 
   .pin { box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9); }
   .plq { background: #f4f3ee; color: var(--ink); padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 3px; box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.8); }
   .plq b { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
   .plq i { font: 400 16px/1.15 var(--font-serif); }
-  .plq span { font: 400 8.5px/1.5 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .plq span { font: 400 11px/1.5 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
   .keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
   .key { position: relative; height: 86px; border-radius: 12px; background: var(--night-ink); color: var(--ink); box-shadow: 0 6px 0 #8f8e88, 0 14px 24px -8px rgba(0, 0, 0, 0.8); display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; transition: transform 0.08s, box-shadow 0.08s; user-select: none; }
   .key:active { transform: translateY(5px); box-shadow: 0 1px 0 #8f8e88, 0 6px 12px -6px rgba(0, 0, 0, 0.8); }
   .key b { font-size: 28px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
-  .key small { font: 400 8px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .key small { font: 400 11px/1.2 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
   .key.w b { font-size: 17px; letter-spacing: -0.02em; }
   .key.j { background: #e4e1d8; } .key.l { background: #f1dda4; }
   .crows { position: relative; background: #0c0c0b; padding: 26px 14px; outline: none; }
@@ -197,12 +198,12 @@ const quotes = [
   .ng { position: absolute; left: 12px; right: 12px; height: 11px; background-image: repeating-linear-gradient(90deg, transparent 0 9px, #34342f 9px 20px, transparent 20px 29px); background-size: 29px 7px; background-repeat: repeat-x; background-position: 0 2px; }
   .crows :global(img) { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.2) brightness(1.05); transition: filter 1s ease; }
   .crows:hover :global(img), .crows:focus :global(img) { filter: grayscale(1) contrast(1.2) brightness(1.05) invert(1); }
-  .ed { position: absolute; bottom: -16px; font: 400 8px/1 var(--font-mono); letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+  .ed { position: absolute; bottom: -16px; font: 400 11px/1 var(--font-mono); letter-spacing: 0.05em; color: var(--gold); text-transform: uppercase; }
   .ed em { font-style: normal; } .ed em + em { display: none; }
   .crows:hover .ed em, .crows:focus .ed em { display: none; } .crows:hover .ed em + em, .crows:focus .ed em + em { display: inline; }
   .quote { margin: 0; background: #fbf8f0; color: #3a3835; padding: 22px 26px; box-shadow: 0 24px 50px -26px rgba(0, 0, 0, 0.9); }
   .quote p { margin: 0; font: 500 30px/1.15 var(--font-hand); }
-  .quote cite { display: block; padding-top: 12px; font: normal 400 9px/1.4 var(--font-mono); letter-spacing: 0.16em; color: #7a776f; }
+  .quote cite { display: block; padding-top: 12px; font: normal 400 11px/1.4 var(--font-mono); letter-spacing: 0.05em; color: #67645c; }
   .jr { background: #2a1b11; background-image: radial-gradient(120% 90% at 30% 20%, #4a3020, #2a1b11 70%); border-radius: 8px; padding: 12px; display: flex; box-shadow: inset 0 0 0 2px #1a100a, inset 0 0 0 5px rgba(201, 160, 110, 0.18), 0 30px 60px -28px rgba(0, 0, 0, 0.9); transition: rotate 0.8s cubic-bezier(0.3, 0.6, 0.2, 1), scale 0.8s; }
   .jr:hover { rotate: 0deg; scale: 1.02; }
   .jr__l, .jr__r { flex: 1; background-color: #e7dcc0; background-image: radial-gradient(40% 30% at 78% 82%, rgba(140, 95, 45, 0.22), transparent 70%), radial-gradient(30% 22% at 16% 14%, rgba(140, 95, 45, 0.16), transparent 70%), radial-gradient(120% 120% at 50% 50%, transparent 60%, rgba(120, 80, 40, 0.28)); }
@@ -213,7 +214,7 @@ const quotes = [
   .jr__ph::after { bottom: -3px; right: -3px; border-bottom-width: 6px; border-right-width: 6px; }
   .jr__ph :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.18) contrast(1.04); }
   .jr__r { position: relative; box-shadow: inset 18px 0 22px -14px rgba(60, 35, 15, 0.45); padding: 24px 22px; font: 500 26px/30px var(--font-hand); color: #3a2618; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-  .jr__r small { font: 400 9px/1.4 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: #6e5034; }
+  .jr__r small { font: 400 11px/1.4 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: #6e5034; }
   .snow { margin: 0; background: #f4f1e8; padding: 8px 8px 10px; }
   .snow :global(img) { display: block; width: 100%; height: auto; object-fit: cover; }
   .floor { display: flex; flex-direction: column; gap: 10px; }
@@ -244,14 +245,16 @@ const quotes = [
     .keys { gap: calc(14 * var(--u)); }
     .key { height: calc(86 * var(--u)); border-radius: calc(12 * var(--u)); padding: calc(10 * var(--u)) calc(12 * var(--u)); }
     .key b { font-size: calc(28 * var(--u)); }
-    .key.w b { font-size: calc(17 * var(--u)); }
-    .key small { font-size: max(6px, calc(8 * var(--u))); }
+    .key.w b { font-size: max(11px, calc(17 * var(--u))); }
+    .key small { font-size: max(11px, calc(8 * var(--u))); }
+    @media (max-width: 1239.98px) { .key { padding: 5px 6px; } .key small { font: 400 11px/1.1 var(--font-sans); letter-spacing: 0; text-transform: none; } .plq { padding: 6px 9px; gap: 1px; } .plq b { font-size: 12px; line-height: 1.15; } .plq i { font-size: 14px; line-height: 1.1; } .plq span { font: 400 11px/1.15 var(--font-sans); letter-spacing: 0; text-transform: none; padding-top: 1px; } .quote p { font-size: calc(23 * var(--u)) !important; } .quote { padding: 8px 14px !important; } .quote cite { font: normal 400 11px/1.2 var(--font-sans); letter-spacing: 0; padding-top: 4px; } }
     .crows { position: absolute; padding: calc(26 * var(--u)) calc(14 * var(--u)); }
     .phone { height: calc(400 * var(--u)); background: #0a0a09; border-radius: calc(26 * var(--u)); padding: calc(10 * var(--u)); }
     .reel { position: relative; width: 100%; height: 100%; border-radius: calc(18 * var(--u)); overflow: hidden; background: #000; }
     .reel :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: cut 2s steps(1) infinite; }
     .reel :global(img.fit) { object-fit: contain; }
     .reel :global(img) { animation-duration: 8.4s; }
+    .phone:hover .reel :global(img) { animation-play-state: paused; }
     @keyframes cut { 0%, 14.2% { opacity: 1; } 14.3%, 100% { opacity: 0; } }
     .quote p { font-size: max(18px, calc(30 * var(--u))); }
     .jr { height: calc(360 * var(--u)); }
@@ -273,7 +276,7 @@ const quotes = [
     .fr { aspect-ratio: 4 / 5; }
     .bar { height: 22%; }
     .mf figcaption { flex-direction: column; gap: 2px; padding-top: 8px; font-size: 12px; letter-spacing: 0.06em; }
-    .mf figcaption a { padding: 6px 0; }
+    .mf figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
     .crl .mono { padding-bottom: 0; }
     .chairs { grid-template-columns: 1fr 1fr; gap: 30px 22px; padding: 6px 4px 0; }
     .chair__back { font-size: 12px; letter-spacing: 0.04em; }
@@ -284,14 +287,14 @@ const quotes = [
     .key { height: 62px; border-radius: 10px; padding: 7px 9px; box-shadow: 0 4px 0 #8f8e88; }
     .key b { font-size: 20px; }
     .key.w b { font-size: 13px; }
-    .key small { font-size: 7px; }
+    .key small { font: 400 12px/1.1 var(--font-sans); letter-spacing: -0.01em; text-transform: none; }
     .crows { margin: 6px 0 14px; }
     .plq { align-self: flex-start; max-width: 260px; margin-top: -8px; }
     .quote { rotate: -1.2deg; padding: 16px 18px; }
     .quote p { font-size: 25px; line-height: 1.22; }
     .jr { flex-direction: column; }
     .jr__ph :global(img) { aspect-ratio: 4 / 5; }
-    .jr__r small { font-size: 11px; letter-spacing: 0.1em; }
+    .jr__r small { font-size: 12px; letter-spacing: 0.08em; }
     .jr__r { font-size: 24px; line-height: 30px; }
     .snow { width: 60%; rotate: 1.6deg; }
     .floor { padding-top: 16px; }

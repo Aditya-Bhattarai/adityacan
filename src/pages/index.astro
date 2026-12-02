@@ -162,7 +162,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
         <span class="shot">
           <Picture image={day('w/lxs_report.jpg')} alt="" widths={[480, 960]} sizes="34vw" style="aspect-ratio: 16 / 9" />
           <video class="loop" data-loop data-src={clip('w/lxs_report.mp4')} muted loop playsinline preload="none" aria-label="The campaign report counting up to 1,837 people who pressed Pay. From a Laxmi Sunrise scam awareness video I edited." style="aspect-ratio: 16 / 9"></video>
-          <span class="burn"><span class="tl">A003 C012</span><span class="tr">24.00 FPS</span><span class="bl">TC 08:41:12:08</span><span class="br"><span class="recdot"></span></span></span>
+          <span class="burn burn--ink"><span class="tl">A003 C012</span><span class="tr">24.00 FPS</span><span class="bl">TC 08:41:12:08</span><span class="br"><span class="recdot"></span></span></span>
         </span>
         <span class="cap"><span class="name">Laxmi Sunrise</span><span class="verb">edit and motion graphics</span><span>02</span></span>
       </a>
@@ -325,12 +325,13 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
   .f:hover, .f:focus-visible { rotate: 0deg; scale: 1.03; z-index: 5; }
   .f :global(img), .f video { display: block; width: 100%; height: auto; object-fit: cover; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08), 0 18px 40px -24px rgba(0, 0, 0, 0.45); }
   .shot { position: relative; display: block; }
-  .cap { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; font: 400 max(9px, calc(10 * var(--u))) / 1.3 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
+  .cap { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; font: 400 max(11px, calc(10 * var(--u))) / 1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
   .cap .verb { display: none; color: var(--muted); }
   .f:hover .cap .verb, .f:focus-visible .cap .verb { display: inline; }
   .f:hover .cap .name, .f:focus-visible .cap .name { display: none; }
-  .burn { position: absolute; inset: 0; pointer-events: none; font: 400 max(8px, calc(9.5 * var(--u))) / 1 var(--font-mono); letter-spacing: 0.12em; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }
+  .burn { position: absolute; inset: 0; pointer-events: none; font: 400 max(11px, calc(9.5 * var(--u))) / 1 var(--font-mono); letter-spacing: 0.08em; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }
   .burn > span { position: absolute; }
+  .burn--ink { color: #121212; text-shadow: none; } /* on a light picture */
   .burn .tl { left: 11px; top: 9px; } .burn .tr { right: 11px; top: 9px; } .burn .bl { left: 11px; bottom: 9px; } .burn .br { right: 11px; bottom: 9px; }
   .burn .dv { font-size: 1.35em; letter-spacing: 0; }
   .f:hover .recdot, .reel:hover .recdot { animation: rec 1s steps(1) infinite; }
@@ -352,7 +353,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
 
   /* ----- The reel, in its own tall frame ----- */
   .reel { color: var(--night-ink); }
-  .reel__label { display: flex; align-items: center; gap: 8px; padding-bottom: 9px; font: 400 10px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; }
+  .reel__label { display: flex; align-items: center; gap: 8px; padding-bottom: 9px; font: 400 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
   .reel__label b { font-weight: 500; color: #f0532c; }
   .reel__label button { margin-left: auto; padding: 8px 0; background: none; border: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: #c9c6bd; }
   .reel__label button:hover { color: #fff; }
@@ -367,7 +368,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
   .slate__sb { background: #161614; padding: 6px 18px 16px; display: grid; grid-template-columns: repeat(6, 1fr); border-radius: 0 0 4px 4px; box-shadow: 0 26px 46px -26px rgba(0, 0, 0, 0.6); }
   .fd { display: flex; flex-direction: column; gap: 3px; padding: 10px 8px 9px 0; border-bottom: 1px solid #3a3a36; }
   .fd--x { border-bottom: none; }
-  .fd small { font: 400 8.5px/1.2 var(--font-mono); letter-spacing: 0.2em; color: var(--night-muted); text-transform: uppercase; }
+  .fd small { font: 400 11px/1.2 var(--font-mono); letter-spacing: 0.05em; color: var(--night-muted); text-transform: uppercase; }
   .fd b { font: 500 29px/1 var(--font-hand); }
   .fd--big b { font-size: 52px; }
 
@@ -387,11 +388,11 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
   /* ----- Night ----- */
   .also a { position: relative; font: italic 400 38px/1.2 var(--font-serif); color: var(--night-ink); padding: 4px 0; }
   .also a:hover, .also a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
-  .also small { font: 400 10px/1 var(--font-mono); letter-spacing: 0.24em; text-transform: uppercase; color: var(--night-muted); }
+  .also small { font: 400 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--night-muted); }
   .ff { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #eedb6a; box-shadow: 0 0 8px 3px rgba(238, 219, 106, 0.7); opacity: 0; pointer-events: none; }
   a:hover > .ff, a:focus-visible > .ff { animation: ff 3.4s ease-in-out infinite; }
   @keyframes ff { 0% { opacity: 0; transform: translate(0, 0); } 25% { opacity: 1; } 55% { opacity: 0.2; } 75% { opacity: 0.95; } 100% { opacity: 0; transform: translate(16px, -26px); } }
-  .credit { font: 400 10px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding: 6px 0; }
+  .credit { font: 400 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding: 6px 0; }
 
   /* ================= PCs and laptops: the board ================= */
   @media (min-width: 900px) {
@@ -425,8 +426,8 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .ruler { position: absolute; right: calc(36 * var(--u)); top: calc(150 * var(--u)); bottom: 0; width: 14px; pointer-events: none; mix-blend-mode: difference; opacity: 0.55;
       background: repeating-linear-gradient(180deg, #a3a29c 0 1.4px, transparent 1.4px calc(150 * var(--u))) 0 0 / 14px 100% no-repeat, repeating-linear-gradient(180deg, #a3a29c 0 1px, transparent 1px calc(30 * var(--u))) 7px 0 / 7px 100% no-repeat; }
     .tc { position: absolute; right: calc(92 * var(--u)); top: calc(var(--y) * var(--u)); display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-family: var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; pointer-events: none; white-space: nowrap; }
-    .tc b { font-weight: 500; font-size: 10.5px; }
-    .tc i { font-style: normal; font-size: 9px; letter-spacing: 0.2em; }
+    .tc b { font-weight: 500; font-size: 11px; }
+    .tc i { font-style: normal; font-size: 11px; letter-spacing: 0.05em; }
     .tc--day { color: var(--ink); } .tc--day i { color: var(--muted); }
     .tc--gold { color: #1b1108; } .tc--gold i { color: #3a2612; }
     .tc--night { color: var(--night-ink); } .tc--night i { color: var(--night-muted); }
@@ -434,13 +435,13 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .dawn { position: absolute; left: 0; top: calc(60 * var(--u)); width: 100%; height: calc(806 * var(--u)); object-fit: cover; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 15%, #000 79%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 15%, #000 79%, transparent 100%); }
     .glow { position: absolute; left: calc(230 * var(--u)); top: calc(516 * var(--u)); width: calc(330 * var(--u)); height: calc(230 * var(--u)); background: radial-gradient(closest-side, rgba(255, 206, 122, 0.6), rgba(255, 180, 90, 0.2) 55%, transparent); mix-blend-mode: screen; pointer-events: none; animation: breathe 6s ease-in-out infinite alternate; }
     @keyframes breathe { from { opacity: 0.35; scale: 0.92; } to { opacity: 1; scale: 1.06; } }
-    .opening { position: absolute; left: calc(40 * var(--u)); top: max(72px, calc(92 * var(--u))); font-size: max(10px, calc(15 * var(--u))); }
+    .opening { position: absolute; left: calc(40 * var(--u)); top: max(72px, calc(92 * var(--u))); font-size: max(11px, calc(15 * var(--u))); }
     @media (max-width: 1099.98px) { .opening span:nth-child(3) { display: none; } }
     .opening span + span { margin-top: 1.55em; }
     .title { position: absolute; left: calc(36 * var(--u)); top: calc(218 * var(--u)); font-size: calc(116 * var(--u)); line-height: 0.9; }
     .title span { display: block; }
     .reel { position: absolute; left: calc(940 * var(--u)); top: calc(124 * var(--u)); width: calc(280 * var(--u)); }
-    .reel__label { font-size: max(8px, calc(10 * var(--u))); }
+    .reel__label { font-size: max(11px, calc(10 * var(--u))); }
     .pill--hero { position: absolute; left: calc(400 * var(--u)); top: calc(452 * var(--u)); }
     .pill--night { position: absolute; left: 50%; translate: calc(-50% - 75 * var(--u)) 0; top: calc(5560 * var(--u)); }
 
@@ -448,7 +449,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .slate__st { height: calc(26 * var(--u)); background: repeating-linear-gradient(-55deg, #f4efe6 0 calc(26 * var(--u)), #161614 calc(26 * var(--u)) calc(52 * var(--u))); }
     .slate__sb { padding: calc(6 * var(--u)) calc(18 * var(--u)) calc(16 * var(--u)); }
     .fd { padding: calc(10 * var(--u)) calc(8 * var(--u)) calc(9 * var(--u)) 0; }
-    .fd small { font-size: max(7px, calc(8.5 * var(--u))); }
+    .fd small { font-size: max(11px, calc(8.5 * var(--u))); }
     .fd b { font-size: calc(29 * var(--u)); }
     .fd--big b { font-size: calc(52 * var(--u)); }
 
@@ -460,7 +461,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .tt a { display: inline-flex; align-items: baseline; gap: calc(20 * var(--u)); }
     .go { font: 400 calc(38 * var(--u)) / 1 var(--font-mono); letter-spacing: 0; transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
     a:hover > .go { translate: 12px 0; }
-    .vb { margin: 0; font: 400 max(9px, calc(11 * var(--u))) / 1.4 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    .vb { margin: 0; font: 400 max(11px, calc(11 * var(--u))) / 1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
     .thumbs { display: contents; }
 
     .wide { color: var(--night-ink); }
@@ -473,7 +474,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .wide__title span { font: 400 calc(38 * var(--u)) / 1 var(--font-mono); letter-spacing: 0; }
     .pol { padding: calc(9 * var(--u)) calc(9 * var(--u)) calc(40 * var(--u)); }
     .pc { font-size: calc(22 * var(--u)); bottom: calc(9 * var(--u)); }
-    .ins { font-size: max(9px, calc(12 * var(--u))); }
+    .ins { font-size: max(11px, calc(12 * var(--u))); }
 
     .low { position: absolute; left: calc(470 * var(--u)); top: calc(3990 * var(--u)); width: calc(500 * var(--u)); height: calc(360 * var(--u)); background: radial-gradient(closest-side, rgba(255, 226, 160, 0.5), rgba(255, 200, 120, 0.16) 55%, transparent); mix-blend-mode: screen; pointer-events: none; }
     .boat { position: absolute; left: calc(220 * var(--u)); top: calc(4130 * var(--u)); width: calc(1000 * var(--u)); margin: 0; }
@@ -505,11 +506,11 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .title { margin-top: 14px; font-size: clamp(40px, 12vw, 52px); line-height: 0.93; }
     .msun { position: absolute !important; left: 100px; top: 366px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(#fff3cf, #f2b13c 70%); box-shadow: 0 0 0 4px rgba(242, 177, 60, 0.18), 0 0 18px 6px rgba(242, 177, 60, 0.5); }
     .mtc { position: absolute !important; right: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em; white-space: nowrap; }
-    .mtc b { font-weight: 500; font-size: 9px; }
-    .mtc i { font-style: normal; font-size: 7.5px; letter-spacing: 0.2em; opacity: 0.75; }
+    .mtc b { font-weight: 500; font-size: 12px; }
+    .mtc i { font-style: normal; font-size: 12px; letter-spacing: 0.05em; opacity: 0.75; }
     .s1 .mtc { top: 366px; color: #f4efe6; }
     .reel { width: 128px; margin-top: auto; padding-top: 110px; }
-    .reel__label { font-size: 8.5px; gap: 6px; padding-bottom: 7px; }
+    .reel__label { font-size: 12px; gap: 6px; padding-bottom: 7px; }
     .reel__label .recdot { width: 6px; height: 6px; }
     .reel__label button { position: absolute; left: 146px; bottom: 26px; width: 150px; text-align: left; line-height: 1.7; color: #d8d4ca; min-height: 44px; }
     .pill--hero { position: absolute !important; left: 14px; right: 14px; bottom: 26px; width: auto; justify-content: space-between; padding: 6px 6px 6px 14px; }
@@ -522,7 +523,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .slate__st--up { transform: rotate(-9deg); }
     .slate__sb { padding: 4px 14px 12px; }
     .fd { padding: 8px 6px 7px 0; }
-    .fd small { font-size: 7px; }
+    .fd small { font-size: 12px; }
     .fd b { font-size: 22px; }
     .fd--big b { font-size: 40px; }
     .statement { font-size: 21px; line-height: 1.2; max-width: 300px; }
@@ -551,7 +552,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .boat img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 396; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 70%, transparent 100%); }
     .mtc--gold { top: 150px; }
     .mtc--set { bottom: 110px; color: #f0dfc8; }
-    .credit { align-self: flex-start; margin: 30px 22px 0; font-size: 8.5px; color: #f0dfc8 !important; min-height: 44px; display: inline-flex; align-items: center; }
+    .credit { align-self: flex-start; margin: 30px 22px 0; font-size: 12px; color: #f0dfc8 !important; min-height: 44px; display: inline-flex; align-items: center; }
     .day > .s7 { padding: 26px 22px 30px; background: linear-gradient(180deg, #3a1a0c, #2e1005 40%, #07080c); }
     .s7 .slug { color: #e9c9b4; opacity: 1; }
 

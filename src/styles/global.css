@@ -34,6 +34,12 @@ a { color: inherit; }
   outline-offset: 3px;
   border-radius: 2px;
 }
+/* Photographs you can reach with the Tab key: a gold line on a dark ring, so it shows on any picture. */
+[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--gold) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--ink) !important;
+}
 
 .skip-link {
   position: absolute;

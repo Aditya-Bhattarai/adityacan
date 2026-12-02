@@ -220,7 +220,7 @@ a:hover > .ni-everything .mv, a.on > .ni-everything .mv { transform: translateX(
 }
 .csh.dk { --bg: var(--night); --fg: var(--night-ink); --mu: var(--night-muted); --ln: #2e2e2b; --hl: rgba(243, 214, 92, 0.28); }
 .csh__in { max-width: 1320px; margin: 0 auto; }
-.csh__hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 2px solid var(--fg); font: 400 10.5px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; }
+.csh__hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 2px solid var(--fg); font: 400 11px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .csh__hd b { font: 600 13px/1 var(--font-sans); letter-spacing: 0.32em; }
 .csh__gr { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--ln); }
 .csh__c { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 18px 18px 20px; min-height: 44px; border-right: 1px solid var(--ln); border-bottom: 1px solid var(--ln); color: var(--fg); text-decoration: none; overflow: hidden; }
@@ -228,7 +228,7 @@ a:hover > .ni-everything .mv, a.on > .ni-everything .mv { transform: translateX(
 a.csh__c:hover { color: var(--fg); }
 a.csh__c:hover::before, a.csh__c:focus-visible::before { transform: translateY(-10%) scaleX(1); }
 .csh__c > * { position: relative; z-index: 1; }
-.csh__k { font: 400 9.5px/1.3 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--mu); }
+.csh__k { font: 400 11px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu); }
 .csh__v { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; overflow-wrap: anywhere; }
 .csh__v--s { font-family: var(--font-serif); font-weight: 400; font-size: 21px; letter-spacing: 0; }
 .csh__ar { position: absolute !important; right: 16px; top: 16px; font: 400 11px/1 var(--font-mono); color: var(--mu); transition: transform 0.3s; }
@@ -239,10 +239,10 @@ a.csh__c:hover .csh__ar { transform: translate(2px, -2px); color: var(--fg); }
 .csh__idx a:hover, .csh__idx a.on { color: var(--gold-text, var(--gold)); }
 .csh__idx a.on b { opacity: 1; }
 .csh:not(.dk) .csh__idx { --gold-text: #8a6410; }
-.csh__idx > span { font: 400 10px/1 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; }
+.csh__idx > span { font: 400 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
 .csh__wm { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-top: 46px; }
 .csh__wm span { font-weight: 600; font-size: clamp(52px, 9.6vw, 138px); line-height: 0.9; letter-spacing: -0.055em; padding-bottom: 0.06em; }
-.csh__wm small { font: 400 10px/1.4 var(--font-mono); letter-spacing: 0.18em; color: var(--mu); text-transform: uppercase; padding-bottom: 8px; }
+.csh__wm small { font: 400 11px/1.4 var(--font-mono); letter-spacing: 0.08em; color: var(--mu); text-transform: uppercase; padding-bottom: 8px; }
 
 @media (max-width: 899.98px) {
   .csh, .csh.dk { --bg: var(--night); --fg: var(--night-ink); --mu: var(--night-muted); --ln: #2e2e2b; padding: 36px 22px 44px; border-top: 0; }
