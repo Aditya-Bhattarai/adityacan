@@ -21,7 +21,7 @@ const groups = [
   .filter((group) => group.items.length > 0);
 ---
 
-<Base title="Writing" current="writing" theme="dark" scene="12" slug="INT. DESK. PAST MIDNIGHT." sky="radial-gradient(46% 44% at 90% 27%, #3B2913 0%, #1D1711 48%, #0C0B0A 100%)" pad grain description="Screenplays and a short story by Aditya Bhattarai.">
+<Base title="Writing" current="writing" theme="dark" scene="12" slug="INT. DESK. PAST MIDNIGHT." sky="radial-gradient(46% 44% at 90% 27%, #3B2913 0%, #1D1711 48%, #0C0B0A 100%)" pad grain description="Screenplays and a short story by Aditya Bhattarai. Read Sapana, Deadline, Wrong Number and Fireflies in full.">
   <section class="wrap head">
     <div class="head__left">
       <div class="label">WRITING</div>
@@ -62,7 +62,7 @@ const groups = [
 </Base>
 
 <style>
-  .head { padding-block: 88px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; border-bottom: 1px solid var(--ink); }
+  .head { padding-block: 88px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; border-bottom: 1px solid #3a3a37; }
   .head__left { display: flex; flex-direction: column; gap: 16px; }
   .head__title { font-size: clamp(64px, 11vw, 170px); line-height: 0.85; }
   .head__note { max-width: 420px; font-size: 26px; line-height: 1.25; }
@@ -76,12 +76,12 @@ const groups = [
 
   .lists { padding-bottom: 112px; }
   .list { margin-top: 48px; }
-  .list__head { display: flex; justify-content: space-between; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--ink); }
-  .list__item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; min-height: 72px; padding-block: 18px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background-color 200ms ease; }
-  .list__item:hover { color: inherit; background: var(--panel); }
+  .list__head { display: flex; justify-content: space-between; gap: 12px; padding-block: 12px; border-bottom: 1px solid #3a3a37; }
+  .list__item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; min-height: 72px; padding-block: 18px; border-bottom: 1px solid #3a3a37; text-decoration: none; transition: background-color 200ms ease; }
+  .list__item:hover { color: inherit; background: #1b1b19; }
   .list__title { flex: 1 1 280px; font-weight: 600; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -0.025em; }
-  .list__text { flex: 2 1 320px; font-size: 15px; line-height: 1.5; color: var(--body); }
-  .list__meta { font: 500 12px/1 var(--font-mono); color: var(--muted); white-space: nowrap; }
+  .list__text { flex: 2 1 320px; font-size: 15px; line-height: 1.5; color: var(--night-muted); }
+  .list__meta { font: 500 12px/1 var(--font-mono); color: var(--night-muted); white-space: nowrap; }
 
   @media (max-width: 700px) {
     .head { padding-block: 32px 40px; }

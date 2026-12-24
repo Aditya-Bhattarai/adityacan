@@ -5,7 +5,8 @@ import Missing from '../../components/Missing.astro';
 import Picture from '../../components/Picture.astro';
 import TitleTile from '../../components/TitleTile.astro';
 import VideoFacade from '../../components/VideoFacade.astro';
-import { getProjects, getWorkProjects, getWriting } from '../../lib/content.js';
+import { NAV_LINKS } from '../../lib/scenes.js';
+import { getPage, getProjects, getWorkProjects, getWriting } from '../../lib/content.js';
 
 export async function getStaticPaths() {
   // The grade slider's pictures live in a project folder too, but it isn't a project of its own.
@@ -53,24 +54,33 @@ const meta = [
   project.years && { label: 'YEAR', lines: [project.years] },
 ].filter(Boolean);
 
+// The line above the Contact me button at the end: site-content/pages/clients.yaml (cta > text).
+const closingLine = (await getPage('clients')).cta.text;
+
 const documents = [
   ...(screenplay?.pdf ? [{ url: screenplay.href, caption: 'Screenplay', preview: screenplay.pdf.preview, internal: true }] : []),
   ...project.documents,
 ];
 const tabs = project.tabs;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+// For search engines: what this piece is, and where it sits on the site (Everything > For creators > this page).
+const piece = {
   '@type': 'CreativeWork',
   name: project.title,
   description: project.oneLiner || undefined,
   url: new URL(project.href, Astro.site).href,
-  creator: { '@type': 'Person', name: 'Aditya Bhattarai' },
+  creator: { '@type': 'Person', '@id': new URL('/#aditya', Astro.site).href, name: 'Aditya Bhattarai' },
   dateCreated: /^\d{4}/.test(project.years) ? project.years.slice(0, 4) : undefined,
 };
+const path = [['Everything', '/everything'], [NAV_LINKS.find((link) => link.key === scene.current)?.label, project.chapter?.href], [project.title, project.href]].filter(([name, href]) => name && href);
+const breadcrumbs = {
+  '@type': 'BreadcrumbList',
+  itemListElement: path.map(([name, href], place) => ({ '@type': 'ListItem', position: place + 1, name, item: new URL(href, Astro.site).href })),
+};
+const jsonLd = { '@context': 'https://schema.org', '@graph': [piece, breadcrumbs] };
 ---
 
-<Base title={project.title} current={scene.current} theme={dark ? 'dark' : 'light'} scene={scene.scene} slug={`INSERT. ${scene.place}`} sky={scene.sky} pad grain description={project.oneLiner || `${project.title}, a project by Aditya Bhattarai.`} image={project.wideImage?.image ?? project.cover?.image ?? project.logo?.image} jsonLd={jsonLd}>
+<Base title={project.title} current={scene.current} theme={dark ? 'dark' : 'light'} scene={scene.scene} slug={`INSERT. ${scene.place}`} sky={scene.sky} pad grain description={project.searchLine || project.oneLiner || `${project.title}, a project by Aditya Bhattarai.`} image={project.wideImage?.image ?? project.cover?.image ?? project.logo?.image} jsonLd={jsonLd}>
   <section class="wrap head">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="/everything">WORK</a><span>/</span>
@@ -217,6 +227,11 @@ const jsonLd = {
     </section>
   )}
 
+  <section class="wrap ask">
+    <p class="statement ask__line">{closingLine}</p>
+    <a class={dark ? 'btn btn--ghost' : 'btn btn--primary'} href="/contact">Contact me</a>
+  </section>
+
   <a class="next wrap" href={next.href}>
     <span class="next__left">
       <span class="label">NEXT PROJECT</span>
@@ -231,6 +246,8 @@ const jsonLd = {
 
 <style>
   .head { padding-top: 48px; }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding-block: 56px; }
+  .ask__line { font-size: clamp(26px, 2.8vw, 40px); }
   .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font: 500 12px/1.6 var(--font-mono); letter-spacing: 0.05em; color: var(--label); }
   .crumbs a { color: var(--label); padding-block: 14px; margin-block: -14px; }
   .crumbs__current { color: var(--fg); }
@@ -302,7 +319,7 @@ const jsonLd = {
 
   @media (max-width: 700px) {
     .head { padding-top: 16px; }
-    .crumbs { font-size: 11px; }
+    .crumbs { font-size: 12px; }
     .head__row { padding-block: 20px 24px; }
     .story { padding-block: 56px; }
     .story.story--poster { grid-template-columns: 1fr; padding-top: 24px; gap: 40px; }
@@ -311,4 +328,6 @@ const jsonLd = {
     .media__panel--natural:not([hidden]) { columns: 2; column-gap: 10px; }
     .media__panel--natural .media__item { margin-bottom: 10px; }
   }
+  /* Phones: no text under 12 px */
+  @media (max-width: 899.98px) { .media__tab span { font-size: 12px; } }
 </style>

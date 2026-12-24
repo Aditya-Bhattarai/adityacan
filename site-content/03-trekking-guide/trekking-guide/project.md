@@ -10,6 +10,7 @@ format: ""
 formats: []
 featured: false
 permission: "yes"
+search_line: "Aditya Bhattarai is a licensed trekking guide in Nepal who also films and photographs the trail." # What Google shows for this page.
 links: {"featured_video": "", "more": []}
 stats: []
 licensing_body: "[name]"

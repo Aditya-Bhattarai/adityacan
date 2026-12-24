@@ -32,7 +32,7 @@ const UPPERCASE_WORDS = { nepal: 'Nepal', india: 'India', chaudhary: 'Chaudhary'
 export function captionFromFile(path) {
   const name = path.split('/').pop().replace(/\.[^.]+$/, '').replace(/^\d+[_-]/, '');
   const words = name.split(/[-_ ]+/).map((word) => UPPERCASE_WORDS[word] ?? word);
-  const text = words.join(' ').replace('NAS IT', 'NAS-IT').replace(' pokhara', ' Pokhara').replace('nepals', 'Nepal’s').replace('european union film festival nepal', 'European Union Film Festival Nepal');
+  const text = words.join(' ').replace('NAS IT', 'NAS-IT').replace(' pokhara', ' Pokhara').replace('nepals', 'Nepal’s').replace('anup ghimire', 'Anup Ghimire').replace('european union film festival nepal', 'European Union Film Festival Nepal');
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
@@ -210,8 +210,10 @@ function buildProject(entry) {
 
   // featured_video: "none" shows the big picture at the top with no play button.
   const noFeaturedVideo = clean(data.links?.featured_video).toLowerCase() === 'none';
+  // The big video uses its own name when the same link is also in links.md.
+  const featuredRow = getLinkTable().find((row) => row.folder === slug && row.url === clean(data.links?.featured_video));
   const videos = [
-    noFeaturedVideo ? null : parseVideo(data.links?.featured_video, clean(data.title)),
+    noFeaturedVideo ? null : parseVideo(data.links?.featured_video, featuredRow?.title || clean(data.title)),
     ...(data.links?.more ?? []).map((url) => parseVideo(url)),
   ].filter(Boolean);
   const tableRows = getLinkTable().filter((row) => row.folder === slug);
@@ -269,6 +271,8 @@ function buildProject(entry) {
     screenplay: clean(data.screenplay),
     permission: data.permission,
     oneLiner: clean(sections['One-liner']),
+    // search_line in project.md: what Google shows for this page. Empty means it uses the One-liner.
+    searchLine: clean(data.search_line),
     brief: clean(sections['The brief']),
     did: lines(sections['What I did']),
     results: [...(data.stats ?? []).filter((stat) => !isBlank(stat)), ...lines(sections['Results'])],

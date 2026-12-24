@@ -10,6 +10,7 @@ format: "Classroom and community classes"
 formats: ["7 modules", "Older adults", "Community homestay"]
 featured: false
 permission: "yes"
+search_line: "Social media and video editing classes by Aditya Bhattarai, including classes for older people who never grew up with it." # What Google shows for this page.
 links: {"featured_video": "", "more": []}
 stats: []
 ---

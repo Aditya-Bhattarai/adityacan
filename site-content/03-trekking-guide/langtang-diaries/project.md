@@ -10,6 +10,7 @@ format: "Travel film + reels"
 formats: ["Travel film", "Reels"]
 featured: true
 permission: "yes"
+search_line: "Langtang Diaries, a travel film and reels that Aditya Bhattarai shot and edited in the Langtang Valley, Nepal. Stills and clips from the trail." # What Google shows for this page.
 links: {"featured_video": "", "more": []}
 stats: []
 tabs_first: ["stills"] # These tabs come first on the page, in this order.

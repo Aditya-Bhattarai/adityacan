@@ -10,6 +10,7 @@ format: "Travel & street photographs"
 formats: []
 featured: false
 permission: "yes"
+search_line: "Travel and street photographs by Aditya Bhattarai, taken around Kathmandu and on the road in Nepal." # What Google shows for this page.
 links: {"featured_video": "", "more": []}
 stats: []
 ---

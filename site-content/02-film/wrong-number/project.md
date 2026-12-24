@@ -10,6 +10,7 @@ format: "Short screenplay"
 formats: []
 featured: false
 permission: "yes"
+search_line: "Wrong Number, a short screenplay by Aditya Bhattarai about a phone call from a stranger who can see too much." # What Google shows for this page.
 links: {"featured_video": "", "more": []}
 stats: []
 screenplay: "wrong-number"

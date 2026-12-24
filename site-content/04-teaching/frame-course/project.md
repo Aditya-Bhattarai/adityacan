@@ -10,6 +10,7 @@ format: "3 levels · 18 modules, plus a live 8 day Premiere Pro edition"
 formats: ["18 modules", "Premiere Pro", "Live classes"]
 featured: false
 permission: "yes"
+search_line: "Frame, a video editing course by Aditya Bhattarai: 18 modules over three levels, from CapCut to After Effects and colour grading." # What Google shows for this page.
 links: {"featured_video": "", "more": []}
 stats: []
 ---
