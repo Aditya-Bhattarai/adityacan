@@ -3,7 +3,7 @@ title: "Creators Headquarters"
 order: 40
 chapter: "strategy-content"
 client: "Creators Headquarters"
-what: "Creator company founded by Sanjog Koirala"
+what: "Studio and workshop space for creators, founded by Sanjog Koirala"
 people: ["Sanjog Koirala"]
 roles: ["Editor", "Content Strategist"]
 years: "[YEAR]"
@@ -11,7 +11,7 @@ format: ""
 formats: ["Instagram", "Reels", "Strategy"]
 featured: false
 permission: "yes"
-search_line: "Creators Headquarters is Sanjog Koirala’s new creator company in Nepal. Aditya Bhattarai planned its Instagram content and edited its reels." # What Google shows for this page.
+search_line: "Creators Headquarters is a studio and workshop space for creators in Kathmandu. Aditya Bhattarai planned its Instagram content and edited its reels." # What Google shows for this page.
 links: {"featured_video": "", "more": []}
 stats: []
 ---
@@ -24,7 +24,7 @@ stats: []
      stats: short proof lines with real numbers only, e.g. "1.2M views across episodes". -->
 
 ## One-liner
-Sanjog Koirala’s new creator company.
+A place in Kathmandu for people who make content, founded by Sanjog Koirala. Studios, a podcast room, editing, workshops and brand work, all under one roof.
 
 ## The brief
 [What the client needed / why the project existed.]

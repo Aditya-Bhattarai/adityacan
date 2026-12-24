@@ -3,15 +3,15 @@ title: "The Doers"
 order: 90
 chapter: "strategy-content"
 client: "The Doers"
-what: "Podcast hosted by Anup Ghimire"
+what: "Business podcast hosted by Anup Ghimire"
 people: ["Anup Ghimire"]
 roles: ["Editor", "Content Strategist"]
 years: "[YEAR]"
-format: "Podcast"
+format: "Business podcast"
 formats: ["Podcast", "YouTube", "Shorts"]
 featured: false
 permission: "yes"
-search_line: "The Doers, a podcast hosted by Anup Ghimire. Aditya Bhattarai edited the long episodes and the shorts, and helped plan what to make next." # What Google shows for this page.
+search_line: "The Doers is a business podcast from Nepal, hosted by Anup Ghimire. Aditya Bhattarai edited the long episodes and shorts, and helped plan what to make next." # What Google shows for this page.
 links: {"featured_video": "https://www.youtube.com/watch?v=KaVh4rMFjlQ", "more": []}
 tab_names: {episodes: "Episodes"} # Renames a tab on this page only.
 stats: []
@@ -25,7 +25,7 @@ stats: []
      stats: short proof lines with real numbers only, e.g. "1.2M views across episodes". -->
 
 ## One-liner
-Podcast hosted by Anup Ghimire.
+A business podcast from Nepal. Anup Ghimire talks with founders and business leaders about how they built what they have.
 
 ## The brief
 [What the client needed / why the project existed.]
