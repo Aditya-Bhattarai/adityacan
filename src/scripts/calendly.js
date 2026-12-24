@@ -11,11 +11,12 @@ if (holder) {
     widget.dataset.url = holder.dataset.calendly;
     holder.append(widget);
 
-    // The calendar sends the page small messages: the first one means it is showing, others say how tall it is.
+    // The calendar sends the page small messages. The first ones come while it is still blank, with a height of a few pixels.
+    // It is really showing when it says "event_type_viewed" or gives a proper height.
     window.addEventListener('message', (event) => {
       if (event.origin !== 'https://calendly.com' || !String(event.data?.event).startsWith('calendly.')) return;
-      holder.classList.add('is-ready');
       const height = parseInt(event.data.payload?.height, 10);
+      if (event.data.event === 'calendly.event_type_viewed' || height > 300) holder.classList.add('is-ready');
       if (height > 300) widget.style.height = `${Math.min(height, 1600)}px`;
     });
 

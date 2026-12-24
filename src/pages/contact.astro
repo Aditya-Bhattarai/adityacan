@@ -96,9 +96,10 @@ const calendarUrl = `${settings.calendly}?hide_gdpr_banner=1&background_color=f1
   .calendar { position: relative; min-height: 560px; border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; background: var(--paper); }
   .calendar__fallback { min-height: 560px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
   .calendar__title { font-weight: 600; font-size: 22px; letter-spacing: -0.01em; }
-  .calendar :global(.calendly-inline-widget) { position: absolute; inset: 0; min-width: 0; opacity: 0; pointer-events: none; }
-  .calendar:global(.is-ready) .calendar__fallback { display: none; }
-  .calendar:global(.is-ready) :global(.calendly-inline-widget) { position: static; height: 720px; opacity: 1; pointer-events: auto; }
+  .calendar :global(.calendly-inline-widget) { position: absolute !important; inset: 0; min-width: 0; opacity: 0; pointer-events: none; }
+  /* The words stay on top until the calendar shows, then fade away. */
+  .calendar:global(.is-ready) .calendar__fallback { position: absolute; inset: 0; background: var(--paper); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.4s 0.3s, visibility 0s 0.7s; }
+  .calendar:global(.is-ready) :global(.calendly-inline-widget) { position: static !important; height: 720px; opacity: 1; pointer-events: auto; }
 
   @media (max-width: 899.98px) {
     .contact { display: flex; flex-direction: column; align-items: stretch; padding-block: 24px 64px; }
