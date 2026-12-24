@@ -34,8 +34,10 @@ const frames = [
 ];
 
 const book = {
-  intro: 'Open the booklet: what I do, how it usually goes, the ways we can work together, and the questions people ask first. No prices, just a call.',
+  intro: 'Open the booklet: what I do, how it usually goes, the ways we can work together, and the questions people ask first.',
   promise: 'I plan what you should make, make it, see how it did, and use that to make the next one better.',
+  // The names under the booklet, one for each time you turn a page.
+  tabs: ['Cover', 'What I do', 'How it goes', 'Ways to work', 'Contact'],
   // The seven services. They appear only here.
   services: [
     ['Content strategy and audits', 'audit · written plan · content calendar'],
@@ -63,7 +65,9 @@ const book = {
     ['Do you work with clients outside Nepal?', 'Yes. I’m in Kathmandu and we’d work together online.'],
     ['Can you work with footage I’ve already shot?', 'Yes. Send me what you have and I’ll tell you honestly what it can become.'],
     ['Can we start with one video?', 'Yes. Most people start with a single project and keep going if it works for them.'],
-    ['What languages do you work in?', 'English, Hindi and Nepali.'],
+    ['How fast is turnaround?', 'The first reels are ready within 7 days of getting your footage. For bigger projects, we agree on a timeline before we start.'],
+    ['How many revisions are included?', 'It depends on the project. I keep working on it until you’re happy, and if something doesn’t match what we agreed on, I redo it for free.'],
+    ['What languages do you work in?', 'English, Hindi and Nepali.'], // Keep a short answer last: the page's folded corner sits beside it.
   ],
 };
 const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
@@ -71,7 +75,8 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
 
 <Base
   title="Me, and how I work"
-  description="Aditya Bhattarai is a filmmaker and content strategist from the Kathmandu Valley, Nepal. Who he is, what he does, how working together goes, and how to book a call."
+  profile
+  description="Aditya Bhattarai is a filmmaker and content strategist from Kathmandu, Nepal. What I do, how working together goes, and the questions people ask first."
   current="about" scene="8" slug="INT. DARKROOM. BEFORE SUNRISE." grain
   sky="linear-gradient(180deg, #F2D7C2 0px, #F3E6D8 230px, #F1F0EC 580px)"
 >
@@ -158,7 +163,9 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
           <span class="bk-mono">No. 01</span>
           <Picture image={day('c/walkie.jpg')} alt="A walkie talkie in my hand on set, the crew waiting." widths={[250, 500]} sizes="250px" />
           <div class="cover__t"><span>Working with me</span><span class="bk-mono">{settings.name}</span></div>
-          <label class="curl curl--dark" for="p1" title="Open"></label>
+          <!-- The whole cover opens the booklet, not only its corner -->
+          <label class="opens" for="p1" title="Open the booklet"><span>open me</span></label>
+          <i class="curl curl--dark" aria-hidden="true"></i>
         </div>
       </div>
       <div class="sp s1">
@@ -199,6 +206,7 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
       <div class="sp s4">
         <div class="pg pg--back">
           <span class="chiya dv" lang="ne">चिया?{['a', 'b', 'c'].map((name) => <i class={`st ${name}`} aria-hidden="true"><svg viewBox="0 0 12 40" width="12" height="40"><path d={steam} fill="none" stroke="#8A8984" stroke-width="2" stroke-linecap="round"></path></svg></i>)}</span>
+          <span class="bk-mono">That means: tea?</span>
           <a class="btn" href="/contact">Contact me</a>
           <span class="bk-mono">30 min · Google Meet</span>
           <label class="back" for="p3" title="Back"></label>
@@ -206,7 +214,7 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
       </div>
     </div>
     <div class="tabs bk-only">
-      <label for="p0">COVER</label><label for="p1">01</label><label for="p2">02</label><label for="p3">03</label><label for="p4">BACK</label>
+      {book.tabs.map((name, page) => <label for={`p${page}`}>{name}</label>)}
     </div>
 
     <!-- The same pages, laid out for phones and small screens -->
@@ -223,6 +231,7 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
       <h3>Questions</h3>
       {book.questions.map(([question, answer]) => <div class="row"><b>{question}</b><span>{answer}</span></div>)}
       <h3 class="dv" lang="ne">चिया?</h3>
+      <p class="flow__l">That means: tea?</p>
       <a class="btn" href="/contact">Contact me</a>
       <p class="flow__l">30 min · Google Meet</p>
     </div>
@@ -328,9 +337,12 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
     .cover__t span:first-child { font: 400 calc(50 * var(--u)) / 1 var(--font-serif); }
     .pg--back { justify-content: center; align-items: center; text-align: center; gap: calc(26 * var(--u)); }
     .folio { position: absolute; bottom: 20px; font: 400 11px/1 var(--font-mono); letter-spacing: 0.05em; color: #6b6a65; }
-    @media (max-width: 1239.98px) { .folio { display: none; } } /* the page is full at this width */
-    .folio--l { left: calc(40 * var(--u)); } .folio--r { right: calc(40 * var(--u)); }
+    @media (max-width: 1239.98px) { .folio { display: none; } .stub span { letter-spacing: -0.03em !important; } } /* the page is full at this width */
+    .folio--l { left: calc(40 * var(--u)); } .folio--r { right: 70px; /* clear of the folded corner */ }
     .curl { position: absolute; right: 0; bottom: 0; width: 58px; height: 58px; background: linear-gradient(315deg, #e6e5e0 0 49%, #d9d7cf 50%, #f3f1ea 70%, rgba(251, 250, 246, 0) 71%); transition: width 0.3s, height 0.3s; }
+    .opens { position: absolute; inset: 0; z-index: 1; }
+    .opens span { position: absolute; right: 66px; bottom: 16px; font: 500 max(20px, calc(26 * var(--u))) / 1 var(--font-hand); color: var(--gold); rotate: -5deg; }
+    .opens:hover + .curl { width: 76px; height: 76px; }
     .curl--dark { background: linear-gradient(315deg, #e6e5e0 0 49%, #3a3a37 50%, #2a2a28 70%, rgba(0, 0, 0, 0) 71%); }
     .curl:hover { width: 76px; height: 76px; }
     .back { position: absolute; left: 0; bottom: 0; width: 58px; height: 58px; }
@@ -363,7 +375,7 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
     .chiya:hover .st.b { animation-delay: 0.6s; } .chiya:hover .st.c { animation-delay: 1.2s; }
     @keyframes steam { 0% { opacity: 0; transform: translateY(12px); } 30% { opacity: 0.75; } 100% { opacity: 0; transform: translateY(-34px) scaleX(-1); } }
     .tabs { position: absolute; left: 0; right: 0; top: calc(760 * var(--u)); display: flex; justify-content: center; gap: 6px; }
-    .tabs label { font: 400 11px/1 var(--font-mono); letter-spacing: 0.08em; color: #55544f; padding: 0 8px; min-height: 44px; display: inline-flex; align-items: center; }
+    .tabs label { font: 400 12px/1 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: #55544f; padding: 0 8px; min-height: 44px; display: inline-flex; align-items: center; }
     #p0:checked ~ .tabs label[for="p0"], #p1:checked ~ .tabs label[for="p1"], #p2:checked ~ .tabs label[for="p2"], #p3:checked ~ .tabs label[for="p3"], #p4:checked ~ .tabs label[for="p4"] { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
     .desk input:focus-visible ~ .tabs { outline: 1px dashed var(--muted); outline-offset: 4px; }
   }
@@ -416,4 +428,6 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
     .door { color: var(--night-ink); }
     .door span { font-size: 24px; }
   }
+  /* Phones: no text under 12 px */
+  @media (max-width: 899.98px) { .kw, .ozu figcaption, .cs__label { font-size: 12px; } }
 </style>
