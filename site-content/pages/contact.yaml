@@ -6,7 +6,7 @@ statement: A free 30 minute call. Send me your channel or project, and I’ll co
 # The free call, above the calendar.
 call_title: Or pick a time for the call.
 calendar_title: Pick a time that suits you.
-calendar_fails: The calendar didn’t load here.
+calendar_fails: The calendar is slow to load. You can open it here instead.
 steps:
   - The calendar shows times in your own time zone.
   - Send me links to your channel or project, if you have them.
