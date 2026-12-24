@@ -115,7 +115,7 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
             muted loop playsinline preload="none"
             aria-label="My reel: client videos first, then Langtang. Plays without sound until you ask for it."
           ></video>
-          <noscript><style is:inline>[data-hero-video] { display: none; }</style></noscript>
+          <noscript><style is:inline>[data-hero-video], [data-hero-sound] { display: none; }</style></noscript>
           <PauseButton data-hero-toggle label="Pause the reel and the clips on this page" waits />
         </div>
       </div>
