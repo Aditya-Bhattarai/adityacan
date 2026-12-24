@@ -333,7 +333,8 @@ const groups = page.groups
     .m-say span { font: 400 12px/1 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--night-ink); }
     .m-say span.m-say__tap { position: absolute; right: 22px; top: 20px; color: var(--night-muted); }
     @media (max-width: 349.98px) { .m-say span.m-say__tap { display: none; } } /* no room beside the label */
-    @media (max-width: 384.98px) { .m-say .m-say__clip { display: none; } } /* just "Tap ↓" on narrow phones */
+    .m-say span.m-say__clip { all: unset; }
+    @media (max-width: 384.98px) { .m-say span.m-say__clip { display: none; } } /* just "Tap ↓" on narrow phones */
     .m-say b { font: 400 25px/1.14 var(--font-serif); }
     .mtl { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 0 14px 84px; overflow: hidden; background: var(--paper); }
     .mtl::after { content: ""; position: absolute; left: 110px; top: 4px; bottom: 10px; width: 1px; background: var(--gold); z-index: 2; pointer-events: none; }
