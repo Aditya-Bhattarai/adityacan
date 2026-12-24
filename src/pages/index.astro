@@ -503,11 +503,12 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .f:hover { scale: none; }
 
     /* 1. The sunrise fills the first screen */
-    .day > .s1 { min-height: clamp(640px, 100svh, 900px); padding: 90px 22px 96px; gap: 0; background: #0b0e18; color: #f4efe6; overflow: hidden; }
+    .day > .s1 { min-height: clamp(640px, 100svh, 900px); padding: 88px 22px 96px; gap: 0; background: #0b0e18; color: #f4efe6; overflow: hidden; }
     .dawn { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .s1 > *:not(picture) { position: relative; }
     .opening { font-size: 12px; line-height: 1.5; }
     .title { margin-top: 14px; font-size: clamp(40px, 12vw, 52px); line-height: 0.93; }
+    .opening span:not(.opening__who):not(.d-only) { display: inline; margin-right: 0.6em; }
     .opening .opening__who { margin-top: 6px; max-width: 18em; font-size: 15px; line-height: 1.3; }
     .msun { position: absolute !important; left: 100px; top: 366px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(#fff3cf, #f2b13c 70%); box-shadow: 0 0 0 4px rgba(242, 177, 60, 0.18), 0 0 18px 6px rgba(242, 177, 60, 0.5); }
     .mtc { position: absolute !important; right: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em; white-space: nowrap; }
