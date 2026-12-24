@@ -5,13 +5,13 @@ chapter: "strategy-content"
 client: "Creators Headquarters"
 what: "Creator company founded by Sanjog Koirala"
 people: ["Sanjog Koirala"]
-roles: ["Content Strategist"]
+roles: ["Editor", "Content Strategist"]
 years: "[YEAR]"
 format: ""
 formats: ["Instagram", "Reels", "Strategy"]
 featured: false
 permission: "yes"
-search_line: "Creators Headquarters is Sanjog Koirala’s new creator company in Nepal. Aditya Bhattarai planned its Instagram content and edited its workshop announcement." # What Google shows for this page.
+search_line: "Creators Headquarters is Sanjog Koirala’s new creator company in Nepal. Aditya Bhattarai planned its Instagram content and edited its reels." # What Google shows for this page.
 links: {"featured_video": "", "more": []}
 stats: []
 ---
@@ -31,7 +31,7 @@ Sanjog Koirala’s new creator company.
 
 ## What I did
 - Content strategy for the Instagram page
-- Edited the video editing workshop announcement
+- Edited reels, including the announcement of its video editing workshop
 
 ## Results
 - [Real numbers or outcomes — or delete this section]

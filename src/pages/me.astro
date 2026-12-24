@@ -15,7 +15,8 @@ const me = {
   hello: 'Hi, I’m Aditya.',
   helloNepali: 'नमस्ते, म आदित्य हुँ।',
   who: 'A filmmaker and content strategist from the Kathmandu Valley, Nepal.',
-  more: 'First year of film school. Making things for the internet since I was about ten. It started with small funny bits.',
+  more: 'Second year of film school. Making things for the internet since I was about ten. It started with small funny bits.',
+  soFar: 'So far: 400+ videos edited and 750M+ impressions.',
 };
 // The contact sheet: twelve frames of a life, in order. "focus" is which part of the photo shows.
 const frames = [
@@ -90,7 +91,7 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
     <div class="hello__text">
       <h1 class="hi"><span class="en">{me.hello}</span><span class="ne" lang="ne" aria-hidden="true">{me.helloNepali}</span></h1>
       <p class="who">{me.who}</p>
-      <p class="more">{me.more}</p>
+      <p class="more">{me.more} <span class="more__so">{me.soFar}</span></p>
       <div class="hello__row">
         <a class="btn" href="/contact">Contact me</a>
         {settings.whatsappHref && <a class="btn btn--line" href={settings.whatsappHref} target="_blank" rel="noopener">Message me on WhatsApp</a>}
@@ -263,6 +264,7 @@ const steam = 'M6 40 C 0 30, 12 22, 6 12 C 2 6, 8 3, 6 0';
   .hi:hover .ne { opacity: 1; transform: none; }
   .who { margin: 0; font: 400 clamp(23px, 2.5vw, 36px) / 1.15 var(--font-serif); }
   .more { margin: 0; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.5; color: #3a3a37; }
+  .more__so { display: block; margin-top: 0.6em; font-weight: 500; color: var(--ink); }
   .hello__row { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px; }
 
   .ozu { position: relative; margin: 0 auto 110px; width: 640px; max-width: calc(100% - 56px); outline: none; }
