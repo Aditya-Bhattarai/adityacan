@@ -10,6 +10,7 @@
 //   > CUT TO:                             a transition
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import PauseButton from '../../components/PauseButton.astro';
 import Picture from '../../components/Picture.astro';
 import { getProject, getWriting } from '../../lib/content.js';
 import { clip, day } from '../../lib/day.js';
@@ -53,13 +54,14 @@ const lampPoster = await getImage({ src: day('c/lamp_poster.jpg'), width: 480, f
 
 <Base
   title={piece.type === 'screenplay' ? `${plainTitle}, screenplay` : plainTitle}
-  description={piece.description || `${plainTitle}, by Aditya Bhattarai.`}
+  description={piece.type === 'screenplay' && piece.description ? `${piece.description} A screenplay by Aditya Bhattarai.` : piece.description || `${plainTitle}, by Aditya Bhattarai.`}
   current={slug === 'sapana' ? 'screenplay' : 'writing'} theme="dark" scene="9" slug="INT. DESK. NIGHT." grain
   sky="radial-gradient(46% 44% at 90% 27%, #3B2913 0%, #1D1711 48%, #0C0B0A 100%)"
 >
   <div class="tw">
     <figure class="lamp d-only">
       <video data-loop data-src={clip('c/lamp.mp4')} poster={lampPoster.src} muted loop playsinline preload="none" aria-label="My desk lamp, lit, in a dark room. My own footage."></video>
+      <PauseButton data-loop-toggle small waits />
       <figcaption>My desk lamp</figcaption>
     </figure>
 
@@ -167,6 +169,7 @@ const lampPoster = await getImage({ src: day('c/lamp_poster.jpg'), width: 480, f
     .margin { position: absolute; left: 28px; top: 210px; width: 200px; }
     .lamp { position: absolute; right: 18px; top: 122px; width: clamp(150px, 16vw, 236px); margin: 0; pointer-events: none; }
     .lamp video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%); mask-image: radial-gradient(closest-side, #000 58%, transparent 100%); }
+    .lamp :global(.hold) { bottom: 26px; pointer-events: auto; }
     .lamp figcaption { padding-top: 4px; text-align: center; font: 400 11px/1.4 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--night-muted); }
     .kk { position: absolute; left: 46px; top: 400px; width: 190px; height: 262px; rotate: -5deg; perspective: 900px; }
     .kk-page { position: absolute; inset: 0; background: #f6f0e0; padding: 16px 14px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5); }
@@ -199,4 +202,6 @@ const lampPoster = await getImage({ src: day('c/lamp_poster.jpg'), width: 480, f
     .en { font-size: 18px; }
     .next { margin-top: 44px; padding: 22px 6px 0; }
   }
+  /* Phones: no text under 12 px */
+  @media (max-width: 899.98px) { .mono { font-size: 12px; } }
 </style>

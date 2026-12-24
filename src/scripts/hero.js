@@ -1,12 +1,16 @@
-// Homepage hero: starts the muted loop as soon as the page has loaded, and adds opt-in sound.
+// Homepage hero: starts the muted loop as soon as the page has loaded, adds opt-in sound and a pause button.
 const video = document.querySelector('[data-hero-video]');
 const soundButton = document.querySelector('[data-hero-sound]');
+const pauseButton = document.querySelector('[data-hero-toggle]');
 const still = document.querySelector('.hero__poster');
 
 if (video) {
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Data saver and very slow connections keep the still picture instead of the video.
   const saving = navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType ?? '');
+
+  // True once someone pressed pause (or asked their device for less motion or data): nothing starts it again by itself.
+  let stopped = Boolean(calm || saving);
 
   function addSources() {
     if (video.querySelector('source')) return;
@@ -30,20 +34,40 @@ if (video) {
     video.play().catch(() => {});
   }
 
+  function paint() {
+    if (!pauseButton) return;
+    pauseButton.hidden = false;
+    pauseButton.classList.toggle('is-paused', stopped);
+    pauseButton.setAttribute('aria-label', stopped ? 'Play the reel and the clips on this page' : 'Pause the reel and the clips on this page');
+  }
+
+  // Stops or starts the reel, and tells the small clips further down the page to do the same (loops.js).
+  function hold(stop) {
+    stopped = stop;
+    paint();
+    if (stop) video.pause();
+    else start();
+    window.dispatchEvent(new CustomEvent('clips:hold', { detail: stop }));
+  }
+
+  paint();
+  pauseButton?.addEventListener('click', () => hold(!stopped));
+
   if (!calm && !saving) {
     // Start once the words, fonts and first pictures are in, so the video never slows the page itself.
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', start, { once: true });
+    const begin = () => { if (!stopped) start(); };
+    if (document.readyState === 'complete') begin();
+    else window.addEventListener('load', begin, { once: true });
 
     // Some phones hold back a muted video until enough of it is on screen. Try again whenever it comes into view.
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting) && video.paused) video.play().catch(() => {});
+        if (entries.some((entry) => entry.isIntersecting) && video.paused && !stopped) video.play().catch(() => {});
       }).observe(video);
     }
 
     // iPhones in Low Power Mode only play after a touch, so the first touch anywhere starts it.
-    const nudge = () => { if (video.paused) video.play().catch(() => {}); };
+    const nudge = () => { if (video.paused && !stopped) video.play().catch(() => {}); };
     for (const name of ['touchstart', 'pointerdown', 'keydown']) {
       window.addEventListener(name, nudge, { once: true, passive: true });
     }
@@ -54,6 +78,7 @@ if (video) {
     video.muted = !turnOn;
     soundButton.textContent = turnOn ? '23 sec · sound on' : '23 sec · tap for sound';
     soundButton.setAttribute('aria-pressed', String(turnOn));
-    if (video.paused) start();
+    if (turnOn && stopped) hold(false);
+    else if (video.paused && !stopped) start();
   });
 }

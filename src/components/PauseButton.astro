@@ -1,0 +1,12 @@
+---
+// THE ROUND PAUSE AND PLAY BUTTON on clips that play by themselves.
+// Example: <PauseButton data-loop-toggle label="Pause the clip" />
+// The scripts (hero.js, loops.js, bay.js) add "is-paused" to it, which swaps the two drawings.
+// "waits" keeps it hidden until its script is ready, so nobody sees a button that does nothing.
+const { label = 'Pause the clip', small = false, waits = false, ...rest } = Astro.props;
+---
+
+<button class:list={['hold', { 'hold--small': small }]} type="button" aria-label={label} hidden={waits} {...rest}>
+  <svg class="hold__pause" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1 H5 V15 H1 Z M9 1 H13 V15 H9 Z" fill="currentColor"></path></svg>
+  <svg class="hold__play" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1 L13 8 L2 15 Z" fill="currentColor"></path></svg>
+</button>

@@ -3,6 +3,7 @@
 // The words are in the block just below. The pictures are in src/assets/day/.
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import PauseButton from '../components/PauseButton.astro';
 import Picture from '../components/Picture.astro';
 import { getImages, getPage, getSettings } from '../lib/content.js';
 import { at, clip, day } from '../lib/day.js';
@@ -114,6 +115,8 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
             muted loop playsinline preload="none"
             aria-label="My reel: client videos first, then Langtang. Plays without sound until you ask for it."
           ></video>
+          <noscript><style is:inline>[data-hero-video] { display: none; }</style></noscript>
+          <PauseButton data-hero-toggle label="Pause the reel and the clips on this page" waits />
         </div>
       </div>
 
@@ -512,6 +515,8 @@ const dawnTall = await getImage({ src: day('home_dawn_tall.jpg'), format: 'webp'
     .reel { width: 128px; margin-top: auto; padding-top: 110px; }
     .reel__label { font-size: 12px; gap: 6px; padding-bottom: 7px; }
     .reel__label .recdot { width: 6px; height: 6px; }
+    .reel__frame :global(.hold) { right: 2px; bottom: 2px; background: radial-gradient(circle, rgba(15, 15, 14, 0.72) 15px, transparent 15.5px); }
+    .reel__frame :global(.hold svg) { width: 10px; height: 12px; }
     .reel__label button { position: absolute; left: 146px; bottom: 26px; width: 150px; text-align: left; line-height: 1.7; color: #d8d4ca; min-height: 44px; }
     .pill--hero { position: absolute !important; left: 14px; right: 14px; bottom: 26px; width: auto; justify-content: space-between; padding: 6px 6px 6px 14px; }
     .pill__live { font-size: 12px; letter-spacing: 0; }

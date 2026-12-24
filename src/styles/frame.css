@@ -265,6 +265,9 @@ a.csh__c:hover .csh__ar { transform: translate(2px, -2px); color: var(--fg); }
   .csh__wm small { display: none; }
 }
 
+/* Phones: no text under 12 px */
+@media (max-width: 899.98px) { .nav__menu-btn { font-size: 12px; } }
+
 /* ---------- Shared small parts ---------- */
 .script { font-family: var(--font-script); }
 .hand { font-family: var(--font-hand); }
