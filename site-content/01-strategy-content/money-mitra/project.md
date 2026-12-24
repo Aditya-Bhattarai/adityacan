@@ -25,7 +25,7 @@ tabs_first: ["reels"] # These tabs come first on the page, in this order.
      stats: short proof lines with real numbers only, e.g. "1.2M views across episodes". -->
 
 ## One-liner
-A personal finance brand. We took what worked on Ideapreneur Nepal to TikTok and YouTube, where its top videos passed a million views.
+A personal finance brand. We took what worked on Ideapreneur Nepal to TikTok and YouTube, where its top video reached 1.3 million views.
 
 ## The brief
 [What the client needed / why the project existed.]

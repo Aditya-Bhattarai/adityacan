@@ -23,7 +23,7 @@ stats: []
      stats: short proof lines with real numbers only, e.g. "1.2M views across episodes". -->
 
 ## One-liner
-Finance and economics explained for Nepali viewers: NEPSE, budgets, remittance, SIPs.
+Finance and economics explained for Nepali viewers: the stock market (NEPSE), budgets, remittance and SIPs (investing a set amount every month).
 
 ## The brief
 A finance channel that wanted people to watch for longer and subscribe more.
@@ -35,7 +35,7 @@ A finance channel that wanted people to watch for longer and subscribe more.
 - Built SIP data animations
 
 ## Results
-- Within 28 days of changing the video structure, people watched for longer, more viewers subscribed and average views went up
+- Within 28 days of changing the video structure, people watched for longer, more viewers subscribed and average views went up.
 
 ## Credits
 - Host — Sanjog Koirala

@@ -10,12 +10,12 @@ Permission must be `yes` for the video to show.
 | satik-kura | UPI and cross border payments, with the CEO of NCHL | https://www.youtube.com/watch?v=rv_QxCkt9hA | Editor | yes |
 | satik-kura | Next Gen Chaudhary: legacy vs identity | https://www.youtube.com/watch?v=AJCiZYIFSsM | Editor | yes |
 | satik-kura | Episode 06: Reality of Himalayan Java | https://www.youtube.com/watch?v=2ju2PtXWpRs | Editor | yes |
-| satik-kura | Episode 05: Pathao bata aba politics? | https://www.youtube.com/watch?v=LALp0VbNhL4 | Editor | yes |
+| satik-kura | Episode 05: From Pathao to politics | https://www.youtube.com/watch?v=LALp0VbNhL4 | Editor | yes |
 | satik-kura | Episode 04: Unfiltered reality of Yeti Airlines | https://www.youtube.com/watch?v=T1wxWdD7V_Y | Editor | yes |
 | ideapreneur-nepal | Golden bull run? Inside the government’s 21 point plan | https://www.youtube.com/watch?v=BebkVq802zk | Editor | yes |
 | ideapreneur-nepal | Nepal Budget 2083/84: relief or a tax shock for the middle class? | https://www.youtube.com/watch?v=tAOzqTJH5Pk | Editor | yes |
 | ideapreneur-nepal | Silver investment in Nepal: better than gold? | https://www.youtube.com/watch?v=jsIYtqqEFlE | Editor | yes |
-| ideapreneur-nepal | SIP in Nepal: reality check, and suggestions for SEBON | https://www.youtube.com/watch?v=GmBr1yHPZG0 | Editor | yes |
+| ideapreneur-nepal | SIP in Nepal: reality check, and suggestions for SEBON, the market regulator | https://www.youtube.com/watch?v=GmBr1yHPZG0 | Editor | yes |
 | ideapreneur-nepal | Digital gold and silver: is your money safe? | https://www.youtube.com/watch?v=jwcV8dp6Iv8 | Editor | yes |
 | ideapreneur-nepal | Sovereign Wealth Fund: plan or fancy word? | https://www.youtube.com/watch?v=dIpT2v2_geA | Editor | yes |
 | ideapreneur-nepal | 10 changes the Nepal stock market needs | https://www.youtube.com/watch?v=gSUiU-hIgoQ | Editor | yes |
@@ -28,7 +28,7 @@ Permission must be `yes` for the video to show.
 | ideapreneur-nepal | Why NEPSE needs an index fund | https://www.instagram.com/reel/DWygcvAjmvG/ | Editor | yes |
 | ideapreneur-nepal | Nepal’s energy situation | https://www.instagram.com/reel/DWTn_IYDeAn/ | Editor | yes |
 | ideapreneur-nepal | FDI is getting easier in Nepal | https://www.instagram.com/reel/DWRDShck0sy/ | Editor | yes |
-| ideapreneur-nepal | Over 2 arba a year on parliament | https://www.instagram.com/reel/DRW40CTkngO/ | Editor | yes |
+| ideapreneur-nepal | Over 2 billion rupees a year on parliament | https://www.instagram.com/reel/DRW40CTkngO/ | Editor | yes |
 | ideapreneur-nepal | Voter ID through the national ID card | https://www.instagram.com/reel/DRE54A2ko4t/ | Editor | yes |
 | ideapreneur-nepal | Check your name on the voter list | https://www.instagram.com/reel/DPbaLd8DeX7/ | Editor | yes |
 | ideapreneur-nepal | Fake news, AI edits and viral lies | https://www.instagram.com/reel/DP1ALTGiX5-/ | Editor | yes |
@@ -162,7 +162,7 @@ Permission must be `yes` for the video to show.
 | the-doers | Former eSewa CEO on AI and the invisible wallet · 13K views | https://www.youtube.com/watch?v=FUGaPRp2uB4 | Editor | yes |
 | the-doers | Stop calling Nepal small · 4.6K views | https://www.youtube.com/shorts/cb96lYAaIlQ | Editor | yes |
 | the-doers | 85,000 daily downloads · 3.4K views | https://www.youtube.com/shorts/reMBeO4zgB8 | Editor | yes |
-| the-doers | Why can’t young founders raise even 5 lakhs? · 3.1K views | https://www.youtube.com/shorts/vajuoTwO2gE | Editor | yes |
+| the-doers | Why can’t young founders raise even 500,000 rupees? · 3.1K views | https://www.youtube.com/shorts/vajuoTwO2gE | Editor | yes |
 | the-doers | Are we driving away Indian tourists over a myth? · 2.6K views | https://www.youtube.com/shorts/NQ3munxMcAc | Editor | yes |
 | the-doers | 8,000 ways an entrepreneur can go to jail · 2K views | https://www.youtube.com/shorts/-hVHRELEX7M | Editor | yes |
 | the-doers | Why is it harder to build a business here than in Bangladesh? · 1.9K views | https://www.youtube.com/shorts/jxll23PbKpk | Editor | yes |

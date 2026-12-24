@@ -8,6 +8,8 @@ if (bay) {
   const video = bay.querySelector('[data-bay-video]');
   const head = bay.querySelector('[data-bay-head]');
   const buttons = [...bay.querySelectorAll('[data-clip]')];
+  const phoneClips = [...bay.querySelectorAll('[data-phone-clip]')];
+  const phoneRow = bay.querySelector('[data-phone-row]');
   const panels = [...bay.querySelectorAll('[data-panel]')];
   const says = [...bay.querySelectorAll('[data-say].say')];
   const kicker = bay.querySelector('[data-bay-kicker]');
@@ -44,6 +46,10 @@ if (bay) {
     says.forEach((item) => item.classList.toggle('on', item === say));
     if (say && kicker && line) { kicker.textContent = say.dataset.kicker; line.textContent = say.dataset.line; }
     if (head) head.style.left = button.dataset.at;
+    // The small strip on phones: mark the clip and slide it under the line.
+    const small = phoneClips.find((item) => item.dataset.phoneClip === button.dataset.clip);
+    phoneClips.forEach((item) => item.classList.toggle('on', item === small));
+    if (phone && small && small.parentElement === phoneRow) phoneRow.scrollTo({ left: small.offsetLeft, behavior: calm ? 'auto' : 'smooth' });
 
     video.classList.remove('is-playing');
     video.pause();
@@ -72,6 +78,7 @@ if (bay) {
   bay.querySelector('.viewer')?.addEventListener('pointerenter', () => { hovering = true; });
   bay.querySelector('.viewer')?.addEventListener('pointerleave', () => { hovering = false; });
   buttons.forEach((button) => button.addEventListener('click', () => { wanted = true; paint(); show(order.indexOf(button)); }));
+  phoneClips.forEach((small) => small.addEventListener('click', () => { wanted = true; paint(); show(order.findIndex((button) => button.dataset.clip === small.dataset.phoneClip)); }));
   toggle?.addEventListener('click', () => {
     wanted = !wanted;
     paint();

@@ -11,6 +11,7 @@ format: "Explainers and automotive videos"
 formats: ["TikTok", "Instagram", "YouTube", "Shorts"]
 featured: true
 permission: "yes"
+search_line: "Editing and strategy for Manish Adhikari’s Explainer Nepali and Hamro Motors. Explainer Nepali reached 3.8M views on Instagram in 2024." # What Google shows for this page.
 links: {"featured_video": "none", "more": []}
 tab_names: {episodes: "Hamro Motors videos"} # Renames a tab on this page only.
 stats: ["3.8M views in 2024"]

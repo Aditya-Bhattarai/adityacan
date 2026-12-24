@@ -11,6 +11,7 @@ format: "Podcast"
 formats: ["Podcast", "YouTube", "Shorts"]
 featured: false
 permission: "yes"
+search_line: "The Doers, a podcast hosted by Anup Ghimire. Aditya Bhattarai edited the long episodes and the shorts, and helped plan what to make next." # What Google shows for this page.
 links: {"featured_video": "https://www.youtube.com/watch?v=KaVh4rMFjlQ", "more": []}
 tab_names: {episodes: "Episodes"} # Renames a tab on this page only.
 stats: []

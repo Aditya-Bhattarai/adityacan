@@ -3,6 +3,10 @@
 statement: I edit the videos and help decide what gets made next.
 intro: I’ve worked with some of Nepal’s most watched creators on finance explainers, podcasts and brand films. When people stop watching, I go into the numbers, find where they left, and change how the next video is made.
 
+# These two lines sit above the client work on For creators (and under the big numbers on phones).
+subject_line: "A lot of this work explains money: the stock market, budgets, insurance, and how not to get scammed."
+subject_note: When people stop watching, I go into the numbers, find where they left, and change how the next video is made. Most of these videos are in Nepali. I also work in English and Hindi.
+
 # "number: auto" counts the clients listed in home.yaml.
 stats:
   - number: 750M+

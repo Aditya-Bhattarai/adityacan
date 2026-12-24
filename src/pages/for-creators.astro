@@ -2,17 +2,20 @@
 // FOR CREATORS: the edit bay (scene 2, morning). Click a clip on the timeline and it plays in the monitor.
 // Below it: the work, grouped by person, then brand. Those words are in site-content/pages/strategy.yaml
 import Base from '../layouts/Base.astro';
+import PauseButton from '../components/PauseButton.astro';
 import Picture from '../components/Picture.astro';
 import { getImages, getPage, getProjects } from '../lib/content.js';
 import { clip, day } from '../lib/day.js';
 
 const page = await getPage('strategy');
+// Who each person is ("Founder, ...") is written once, on the Clients page: site-content/pages/clients.yaml
+const whoIs = Object.fromEntries((await getPage('clients')).people.map((person) => [person.name, person.title]));
 const projects = await getProjects();
 const bySlug = Object.fromEntries(projects.map((project) => [project.slug, project]));
 
 // ---------- WORDS for the edit bay: change the text between the quotes and save ----------
 const says = {
-  campaign: ['LAXMI SUNRISE · CAMPAIGN', 'A controlled scam test. 1,837 people pressed Pay on a fake Tihar offer. Cut wide for YouTube and tall for phones.'],
+  campaign: ['LAXMI SUNRISE · CAMPAIGN', 'A controlled scam test. 1,837 people pressed Pay on a fake offer for Tihar, the festival of lights. Cut wide for YouTube and tall for phones.'],
   reel: ['LANGTANG · REEL', 'From my Langtang trek. I filmed and edited them.'],
   set: ['ON SET', 'Behind the cameras on shoot days.'],
   motion: ['IDEAPRENEUR NEPAL', 'Animated charts, so a video full of numbers is still easy to follow.'],
@@ -86,6 +89,7 @@ const groups = page.groups
 
 <Base
   title="For creators"
+  searchTitle="Video editing and content strategy for creators"
   description="Content strategy, editing, motion graphics and thumbnails for some of Nepal’s most watched creators. 400+ videos edited, 750M+ impressions."
   current="strategy" scene="2" slug="INT. EDIT BAY. MORNING." grain
   sky="linear-gradient(180deg, #D3E2EE 0px, #E8EDEC 160px, #F1F0EC 340px)"
@@ -106,9 +110,9 @@ const groups = page.groups
               {videos.map((video) => (
                 <a href={video.href} target="_blank" rel="noopener">
                   <span class="th"><Picture image={day(video.img)} alt={video.alt} widths={[400]} sizes="20vw" /><i class="pb"></i></span>
-                  <span class="meta">
+                  <span class="vmeta">
                     <span class="av" style={`background:${video.tag === 'SK' ? '#E8B23A' : '#ECEBE6'}`}>{video.tag}</span>
-                    <span class="tx"><span class="ytt">{video.title}</span><span class="ch">{video.channel}</span><span class="ch">edited by me</span></span>
+                    <span class="tx"><span class="ytt">{video.title}</span><span class="ch">{video.channel} · edited by me</span></span>
                   </span>
                 </a>
               ))}
@@ -126,10 +130,7 @@ const groups = page.groups
       ))}
       <video class="film" data-bay-video muted playsinline preload="none" aria-label="Silent clips from my shoots and edits, playing one after another."></video>
       <span class="pgm d-only">PGM</span>
-      <button class="hold" type="button" data-bay-toggle aria-label="Pause the clips">
-        <svg class="hold__pause" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1 H5 V15 H1 Z M9 1 H13 V15 H9 Z" fill="currentColor"></path></svg>
-        <svg class="hold__play" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1 L13 8 L2 15 Z" fill="currentColor"></path></svg>
-      </button>
+      <PauseButton data-bay-toggle label="Pause the clips" />
     </div>
     <!-- Phones: the line about the clip sits under the picture, so it never covers the clip’s own words -->
     <div class="m-say m-only"><span data-bay-kicker>{says.campaign[0]}</span><b data-bay-line>{says.campaign[1]}</b></div>
@@ -163,22 +164,24 @@ const groups = page.groups
       <span class="ph" data-bay-head></span>
     </div>
 
-    <!-- Phones -->
-    <div class="mtl m-only" aria-hidden="true">
-      <div><span>MOTION</span><i style="width:120px;background:none"></i><Picture image={day('u/mg-donut.jpg')} alt="" widths={[180]} sizes="90px" /><Picture image={day('u/mg-world.jpg')} alt="" widths={[180]} sizes="90px" /><Picture image={day('u/mg-seven.jpg')} alt="" widths={[180]} sizes="90px" /></div>
-      <div><span>EDIT</span><Picture image={day('u/lt-valley.jpg')} alt="" widths={[120]} sizes="58px" class="on" /><Picture image={day('u/lt-flags2.jpg')} alt="" widths={[120]} sizes="58px" /><i></i></div>
-      <div class="thin"><span>STRATEGY</span><i style="background:#121212"></i></div>
+    <!-- Phones: the same clips in a small strip. It slides so the clip that is playing sits under the line. Tap one to play it. -->
+    <div class="mtl m-only">
+      <div><span aria-hidden="true">MOTION</span>{clips.filter((item) => item.id === 'm0').map((item) => <button type="button" data-phone-clip={item.id} aria-label={`Play: ${item.name}`}><Picture image={day(item.frames[0])} alt="" widths={[180]} sizes="90px" /></button>)}<Picture image={day('u/mg-donut.jpg')} alt="" widths={[180]} sizes="90px" /><Picture image={day('u/mg-world.jpg')} alt="" widths={[180]} sizes="90px" /><Picture image={day('u/mg-seven.jpg')} alt="" widths={[180]} sizes="90px" /></div>
+      <div><span aria-hidden="true">EDIT</span><div class="mtl__row" data-phone-row>{clips.filter((item) => item.track === 'EDIT').map((item, index) => <button type="button" class:list={[{ on: index === 0 }]} data-phone-clip={item.id} aria-label={`Play: ${item.name}`}><Picture image={day(item.frames[0])} alt="" widths={[120]} sizes="58px" /></button>)}</div></div>
+      <div class="thin" aria-hidden="true"><span>STRATEGY</span><i style="background:#121212"></i></div>
     </div>
     <section class="mtext m-only">
       <p class="mslug"><span>2</span><span>INT. EDIT BAY. MORNING.</span></p>
       <h2>750M+ impressions.<br />400+ videos.</h2>
-      <p class="ms">{says.strategy[1]}</p>
+      <p class="ms">{page.subject_line}</p>
+      <p class="mnote">{page.subject_note}</p>
       <div class="row"><small>Reels</small><b>Cut for Instagram</b><span>So people keep watching.</span></div>
       <div class="row"><small>Motion graphics</small><b>Animated charts</b><span>So a video full of numbers is still easy to follow.</span></div>
       <div class="row"><small>Thumbnails</small><b>Title and thumbnail together</b><span>Because that’s what decides if anyone clicks.</span></div>
+      <p class="ms ms--last">{says.strategy[1]}</p>
       <p class="ml">Edited by me · tap one to watch</p>
       <div class="grid">
-        {videos.map((video) => <a href={video.href} target="_blank" rel="noopener"><Picture image={day(video.img)} alt={video.alt} widths={[400]} sizes="50vw" style="aspect-ratio: 16 / 9" /></a>)}
+        {videos.map((video) => <a href={video.href} target="_blank" rel="noopener"><Picture image={day(video.img)} alt={video.alt} widths={[400]} sizes="50vw" style="aspect-ratio: 16 / 9" /><span>{video.title}</span></a>)}
       </div>
       <div class="card"><Picture image={day('c/bts_set.jpg')} alt="A podcast set seen from behind the cameras." widths={[480, 840]} sizes="100vw" style="aspect-ratio: 4 / 5; object-position: 50% 60%" /><span class="vf"></span><span class="card__t"><b>Behind the cameras</b><small>a podcast day</small></span></div>
       <div class="card"><Picture image={day('c/desk.jpg')} alt="My desk at night: the rope lamp, the screen, the hat on the computer." widths={[480, 840]} sizes="100vw" style="aspect-ratio: 4 / 3" /><span class="vf"></span><span class="card__t"><b>My desk</b><small>where it gets cut</small></span></div>
@@ -188,11 +191,16 @@ const groups = page.groups
 
   <!-- The work, grouped by person, then brand -->
   <div class="people">
+    <div class="about d-only">
+      <p class="about__line">{page.subject_line}</p>
+      <p class="about__note">{page.subject_note}</p>
+    </div>
     {groups.map((group) => (
       <section id={group.id} class="group">
         <div class="group__head">
           <span class="group__kicker">{group.kicker}</span>
           <h2>{group.title}</h2>
+          {whoIs[group.short] && <p class="group__who">{group.short}: {whoIs[group.short]}</p>}
           <div class="group__roles">{group.roles.map((role) => <span>{role}</span>)}</div>
         </div>
         {group.brands.map((brand) => (
@@ -236,10 +244,6 @@ const groups = page.groups
   .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.35s; pointer-events: none; }
   .film:global(.is-playing) { opacity: 1; }
   .film:global(.is-tall) { object-fit: contain !important; background: #0b0b0a; }
-  .hold { position: absolute; right: 10px; bottom: 10px; z-index: 4; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(15, 15, 14, 0.72); color: var(--night-ink); transition: opacity 0.25s; }
-  .hold__play { display: none; }
-  .hold:global(.is-paused) .hold__play { display: block; }
-  .hold:global(.is-paused) .hold__pause { display: none; }
 
   @media (min-width: 900px) {
     .bay { height: calc(900 * var(--u)); overflow: hidden; }
@@ -255,7 +259,7 @@ const groups = page.groups
     .v--count.on .oc span { animation: odo 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
     @keyframes odo { from { transform: translateY(0); } to { transform: translateY(-11em); } }
 
-    .yt { position: absolute; inset: 0; padding: calc(40 * var(--u)) calc(30 * var(--u)) 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(22 * var(--u)) calc(16 * var(--u)); align-content: start; background: #0f0f0f; }
+    .yt { position: absolute; inset: 0; padding: calc(34 * var(--u)) calc(30 * var(--u)) 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(18 * var(--u)) calc(16 * var(--u)); align-content: start; background: #0f0f0f; }
     .yt a { display: flex; flex-direction: column; gap: calc(10 * var(--u)); color: #f1f1f1; text-decoration: none; min-width: 0; }
     .th { position: relative; display: block; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 9; background: #272727; transition: border-radius 0.3s; }
     .th :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 5s ease; }
@@ -264,11 +268,15 @@ const groups = page.groups
     .pb { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--rec); }
     .yt a:hover .pb { animation: ytp 7s linear 0.5s forwards; }
     @keyframes ytp { to { width: 100%; } }
-    .meta { display: flex; gap: 10px; align-items: flex-start; }
+    /* Not called "meta": that name already belongs to a grey label in global.css. */
+    .vmeta { display: flex; gap: 10px; align-items: flex-start; }
+    .yt a:last-child .vmeta { padding-right: 34px; } /* room for the pause button */
     .av { flex: 0 0 calc(30 * var(--u)); height: calc(30 * var(--u)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: max(11px, calc(10 * var(--u))); font-weight: 700; color: #0f0f0f; }
     .tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .ytt { font-size: max(11px, calc(13 * var(--u))); font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .ch { font-size: max(11px, calc(12 * var(--u))); color: #aaa; }
+    /* Small laptops: the monitor is lower, so the thumbnails are a little smaller and the channel line goes. */
+    @media (max-width: 1239.98px) { .yt { padding-inline: calc(84 * var(--u)); } .ch { display: none; } }
 
     .right { position: absolute; left: calc(990 * var(--u)); top: max(130px, calc(120 * var(--u))); width: calc(420 * var(--u)); height: calc(420 * var(--u)); }
     .say { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
@@ -325,13 +333,18 @@ const groups = page.groups
     .m-say span { font: 400 12px/1 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--night-ink); }
     .m-say b { font: 400 25px/1.14 var(--font-serif); }
     .mtl { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 0 14px 84px; overflow: hidden; background: var(--paper); }
-    .mtl::after { content: ""; position: absolute; left: 110px; top: 4px; bottom: 10px; width: 1px; background: var(--ink); }
-    .mtl div { position: relative; display: flex; gap: 4px; height: 34px; }
-    .mtl div.thin { height: 22px; }
+    .mtl::after { content: ""; position: absolute; left: 110px; top: 4px; bottom: 10px; width: 1px; background: var(--gold); z-index: 2; pointer-events: none; }
+    .mtl > div { position: relative; display: flex; gap: 4px; height: 44px; }
+    .mtl__row { flex: 1; min-width: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-right: 100%; position: relative; }
+    .mtl__row::-webkit-scrollbar { display: none; }
+    .mtl button { flex: none; padding: 0; border: 0; border-radius: 3px; background: var(--ink); overflow: hidden; }
+    .mtl button :global(img) { opacity: 0.6; transition: opacity 0.3s; }
+    .mtl button:global(.on) { box-shadow: inset 0 0 0 2px var(--ink); }
+    .mtl button:global(.on) :global(img) { opacity: 1; }
+    .mtl > div.thin { height: 22px; }
     .mtl span { position: absolute; left: -76px; top: 50%; translate: 0 -50%; font: 400 12px/1 var(--font-mono); letter-spacing: 0.05em; color: var(--muted); }
     .mtl :global(img) { width: 90px; height: 100%; object-fit: cover; border-radius: 3px; flex: none; }
-    .mtl div:nth-child(2) :global(img) { width: 58px; }
-    .mtl :global(img.on) { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .mtl__row :global(img) { width: 58px; }
     .mtl i { flex: 1; background: #dad8d1; border-radius: 3px; }
     .mtext { position: relative; padding: 36px 22px; display: flex; flex-direction: column; gap: 18px; background: var(--paper); }
     .mslug { display: flex; gap: 14px; margin: 0; font: 400 12px/1.4 var(--font-script); text-transform: uppercase; opacity: 0.8; }
@@ -342,7 +355,11 @@ const groups = page.groups
     .row b { font-weight: 500; font-size: 20px; letter-spacing: -0.02em; line-height: 1.15; }
     .row span { font-size: 14px; line-height: 1.45; opacity: 0.86; }
     .ml { margin: 0; font: 400 12px/1 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.7; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ms--last { margin-bottom: 14px; }
+    .mnote { margin: -6px 0 6px; font-size: 16px; line-height: 1.5; color: var(--body); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 10px; }
+    .grid a { color: inherit; text-decoration: none; }
+    .grid a span { display: block; padding-top: 7px; font-size: 14px; line-height: 1.35; }
     .grid :global(img) { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 4px; }
     .card { position: relative; display: block; margin: 0 -22px; color: #f4efe6; overflow: hidden; background: #0a0a09; }
     .card :global(img) { display: block; width: 100%; height: auto; object-fit: cover; }
@@ -355,10 +372,14 @@ const groups = page.groups
 
   /* ----- The work, by person then brand ----- */
   .people { position: relative; background: var(--paper); padding: 24px 28px 96px; }
+  .about { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 64px; }
+  .about__line { flex: 1 1 520px; max-width: 760px; font: 400 clamp(28px, 2.8vw, 42px) / 1.14 var(--font-serif); letter-spacing: -0.01em; }
+  .about__note { flex: 0 1 420px; font-size: 16px; line-height: 1.55; color: var(--body); }
   .group { max-width: 1320px; margin: 0 auto; padding-top: 64px; content-visibility: auto; contain-intrinsic-size: auto 900px; }
   .group__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
   .group__kicker { flex-basis: 100%; font: 400 11px/1.4 var(--font-mono); letter-spacing: 0.08em; color: var(--muted); }
   .group__head h2 { margin: 0; font-weight: 600; font-size: clamp(34px, 4.4vw, 60px); line-height: 0.95; letter-spacing: -0.045em; }
+  .group__who { flex-basis: 100%; order: 3; font-size: 16px; line-height: 1.5; color: var(--body); }
   .group__roles { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
   .group__roles span { padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 999px; font: 400 11px/1 var(--font-mono); letter-spacing: 0.08em; }
   .brand { display: flex; flex-wrap: wrap; gap: 20px 28px; padding-block: 28px; border-bottom: 1px solid var(--line); }
@@ -380,4 +401,6 @@ const groups = page.groups
     .brand__strip { flex-basis: 100%; }
     .brand__tile { height: 160px; }
   }
+  /* Phones: no text under 12 px */
+  @media (max-width: 899.98px) { .group__kicker, .group__roles span { font-size: 12px; } }
 </style>

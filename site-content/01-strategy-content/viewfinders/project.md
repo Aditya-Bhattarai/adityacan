@@ -24,7 +24,7 @@ stats: []
      stats: short proof lines with real numbers only, e.g. "1.2M views across episodes". -->
 
 ## One-liner
-Anup Ghimire's production house. Through Viewfinders I made brand content for eSewa and Global IME, from planning to the edit.
+Anup Ghimire’s production house. Through Viewfinders I made brand content for eSewa and Global IME, from planning to the edit.
 
 ## The brief
 [What the client needed / why the project existed.]
